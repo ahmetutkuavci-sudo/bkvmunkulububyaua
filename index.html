@@ -4072,7 +4072,7 @@ body.ui-modern.ui-fresh #main-sidebar {
                     <div class="lg-kicker"><i class="lg-live"></i>Bilgi ve Yönetim Paneli</div>
                     <div class="lg-headline" role="heading" aria-level="2">Diplomasinin, sesin ve emeğin <em>tek panelde.</em></div>
                     <div class="lg-type-row"><span>Şimdi takip et:</span><b class="lg-type">Komite Takibi</b></div>
-                    <p class="lg-lead">Komite, konferans, gündem ve MUN çalışmalarını birlikte kaydet, takip et, paylaş.</p>
+                    <p class="lg-lead">Komite, konferans, forum ve münazara çalışmalarını birlikte kaydet, takip et, paylaş.</p>
                     <ul class="lg-feats">
                         <li style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Komite Takibi<small>Oturumları planla</small></span></li>
                         <li style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span>Görev Listesi<small>Görevlerini takip et</small></span></li>
@@ -4083,25 +4083,52 @@ body.ui-modern.ui-fresh #main-sidebar {
                 <svg class="lg-scape" viewBox="0 0 600 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs><radialGradient id="lgSunG"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
     <g class="lg-par pa">
-        <circle class="lg-star" style="--d:0s" cx="40" cy="30" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:0.6s" cx="110" cy="18" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:1.2s" cx="180" cy="40" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:0.3s" cx="250" cy="22" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:1.6s" cx="330" cy="36" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:0.9s" cx="400" cy="16" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:0.2s" cx="455" cy="44" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:1.1s" cx="560" cy="28" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:2s" cx="300" cy="60" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:1.4s" cx="60" cy="64" r="1.8" fill="#fff"/>
-        <circle class="lg-sunglow" cx="500" cy="70" r="62" fill="url(#lgSunG)"/>
-        <g class="lg-rays" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"><circle cx="500" cy="70" r="46" stroke-dasharray="3 7"/></g>
-        <g fill="none" stroke="#fff" stroke-width="2" opacity=".95"><circle cx="500" cy="70" r="30" fill="rgba(255,255,255,.14)"/><ellipse cx="500" cy="70" rx="12" ry="30"/><path d="M470 70H530M474 55H526M474 85H526"/></g>
+        <circle class="lg-star" style="--d:0s" cx="40" cy="30" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:0.6s" cx="110" cy="18" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:1.2s" cx="250" cy="40" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:0.3s" cx="330" cy="22" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:1.6s" cx="395" cy="48" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:0.9s" cx="420" cy="16" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:0.2s" cx="575" cy="44" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:1.1s" cx="560" cy="18" r="1.8" fill="#fff"/><circle class="lg-star" style="--d:1.4s" cx="60" cy="64" r="1.8" fill="#fff"/>
+        <!-- Zaman tutucu (konuşma süresi) -->
+        <g fill="none" stroke="#fff" stroke-width="2" opacity=".95">
+            <circle cx="170" cy="66" r="19" fill="rgba(255,255,255,.14)"/>
+            <path d="M164 43H176M170 43V47" stroke-linecap="round"/>
+            <path d="M170 53V56M170 76V79M157 66H160M180 66H183" stroke-width="1.6" stroke-linecap="round"/>
+            <g class="lg-rays" style="animation-duration:8s"><circle cx="170" cy="66" r="12" stroke="none"/><path d="M170 66V56" stroke-width="2.2" stroke-linecap="round"/></g>
+        </g>
+        <!-- Konuşma balonları (forum / münazara) -->
+        <circle class="lg-sunglow" cx="505" cy="76" r="62" fill="url(#lgSunG)"/>
+        <g class="lg-rays" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"><circle cx="505" cy="76" r="50" stroke-dasharray="3 7"/></g>
+        <g fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".95">
+            <rect x="466" y="36" width="70" height="40" rx="14"/><path d="M482 76L476 90L498 76"/>
+        </g>
+        <circle class="lg-star" style="--d:0s" cx="487" cy="56" r="3.4" fill="#fff"/><circle class="lg-star" style="--d:0.4s" cx="501" cy="56" r="3.4" fill="#fff"/><circle class="lg-star" style="--d:0.8s" cx="515" cy="56" r="3.4" fill="#fff"/>
+        <g fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".95">
+            <rect x="514" y="68" width="62" height="34" rx="12"/><path d="M560 102L568 114L546 102"/>
+        </g>
+        <path d="M526 80H564M526 90H552" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
     </g>
     <g class="lg-par pb"><path d="M0 104 C100 92 200 98 300 104 S500 112 600 96 L600 190 L0 190Z" fill="#fff" opacity=".10"/></g>
     <g class="lg-par pc">
         <path d="M0 126 C110 116 210 122 320 126 S520 130 600 120 L600 190 L0 190Z" fill="#fff" opacity=".16"/>
         <g class="lg-sera">
-            <polygon points="56,94 130,60 204,94" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".9"/>
-            <rect x="58" y="94" width="144" height="7" rx="1.5" fill="#fff" opacity=".9"/>
-            <rect class="lg-glow" x="66" y="101" width="128" height="36" fill="#fff"/>
-            <rect x="70" y="100" width="8" height="38" rx="1.5" fill="#fff" opacity=".85"/><rect x="94" y="100" width="8" height="38" rx="1.5" fill="#fff" opacity=".85"/><rect x="118" y="100" width="8" height="38" rx="1.5" fill="#fff" opacity=".85"/><rect x="142" y="100" width="8" height="38" rx="1.5" fill="#fff" opacity=".85"/><rect x="166" y="100" width="8" height="38" rx="1.5" fill="#fff" opacity=".85"/><rect x="190" y="100" width="8" height="38" rx="1.5" fill="#fff" opacity=".85"/>
-            <rect x="52" y="138" width="156" height="6" rx="1.5" fill="#fff" opacity=".9"/><rect x="44" y="144" width="172" height="6" rx="1.5" fill="#fff" opacity=".75"/>
+            <!-- Sol kürsü + mikrofon -->
+            <rect class="lg-glow" x="76" y="112" width="68" height="38" rx="6" fill="#fff"/>
+            <path d="M82 150L90 112H130L138 150Z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".95"/>
+            <rect x="80" y="105" width="60" height="8" rx="2.5" fill="#fff" opacity=".92"/>
+            <path d="M110 105V86Q110 80 117 80" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".92"/>
+            <ellipse cx="120" cy="79" rx="6" ry="9" transform="rotate(-70 120 79)" fill="#fff" opacity=".95"/>
+            <!-- Sağ kürsü + mikrofon (karşılıklı) -->
+            <path d="M212 150L220 112H260L268 150Z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".95"/>
+            <rect x="210" y="105" width="60" height="8" rx="2.5" fill="#fff" opacity=".92"/>
+            <path d="M240 105V86Q240 80 233 80" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".92"/>
+            <ellipse cx="230" cy="79" rx="6" ry="9" transform="rotate(70 230 79)" fill="#fff" opacity=".95"/>
+            <path d="M147 96L163 96M147 104L158 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+            <path d="M203 96L187 96M203 104L192 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
         </g>
     </g>
     <g class="lg-par pd">
         <path d="M0 158 C130 150 240 156 360 158 S530 162 600 152 L600 190 L0 190Z" fill="#fff" opacity=".28"/>
-        <g class="lg-plac" style="--d:0.50s"><path d="M250 166 L259 146 H293 L302 166Z" fill="#fff" opacity=".92"/><path d="M265 154H287" stroke="var(--lg-m)" stroke-width="2.4" stroke-linecap="round" fill="none"/></g><g class="lg-plac" style="--d:0.68s"><path d="M310 166 L319 146 H353 L362 166Z" fill="#fff" opacity=".92"/><path d="M325 154H347" stroke="var(--lg-m)" stroke-width="2.4" stroke-linecap="round" fill="none"/></g><g class="lg-plac" style="--d:0.86s"><path d="M370 166 L379 146 H413 L422 166Z" fill="#fff" opacity=".92"/><path d="M385 154H407" stroke="var(--lg-m)" stroke-width="2.4" stroke-linecap="round" fill="none"/></g><g class="lg-plac" style="--d:1.04s"><path d="M430 166 L439 146 H473 L482 166Z" fill="#fff" opacity=".92"/><path d="M445 154H467" stroke="var(--lg-m)" stroke-width="2.4" stroke-linecap="round" fill="none"/></g><g class="lg-plac" style="--d:1.4s"><g transform="translate(520 150) rotate(-28)"><rect x="-16" y="-8" width="32" height="14" rx="3" fill="#fff" opacity=".95"/><rect x="-3" y="6" width="6" height="30" rx="2.5" fill="#fff" opacity=".85"/></g><rect x="486" y="168" width="64" height="7" rx="3" fill="#fff" opacity=".7"/></g>
+        <g class="lg-plac" style="--d:0.50s"><g transform="translate(294 140)"><rect width="48" height="26" rx="9" fill="#fff" opacity=".92"/><path d="M10 26L8 34L20 26Z" fill="#fff" opacity=".92"/><path d="M11 10H37M11 17H28" stroke="var(--lg-m)" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g>
+        <g class="lg-plac" style="--d:0.68s"><g transform="translate(350 146)"><rect width="42" height="22" rx="8" fill="#fff" opacity=".92"/><path d="M30 22L34 30L22 22Z" fill="#fff" opacity=".92"/><circle cx="12" cy="11" r="2.6" fill="var(--lg-m)"/><circle cx="21" cy="11" r="2.6" fill="var(--lg-m)"/><circle cx="30" cy="11" r="2.6" fill="var(--lg-m)"/></g></g>
+        <g class="lg-plac" style="--d:0.86s"><g transform="translate(400 138)"><rect width="52" height="28" rx="10" fill="#fff" opacity=".92"/><path d="M12 28L9 37L24 28Z" fill="#fff" opacity=".92"/><path d="M12 10H40M12 18H32" stroke="var(--lg-m)" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g>
+        <g class="lg-plac" style="--d:1.04s"><g transform="translate(460 146)"><rect width="38" height="22" rx="8" fill="#fff" opacity=".92"/><path d="M28 22L32 30L20 22Z" fill="#fff" opacity=".92"/><path d="M9 11L15 16L29 6" stroke="var(--lg-m)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+        <g class="lg-plac" style="--d:1.4s"><rect x="535" y="120" width="22" height="30" rx="11" fill="#fff" opacity=".95"/><path d="M539 131H553M539 137H553" stroke="var(--lg-m)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M531 138Q531 158 546 158Q561 158 561 138" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/><rect x="544" y="158" width="4" height="10" rx="2" fill="#fff" opacity=".85"/><rect x="528" y="168" width="36" height="7" rx="3" fill="#fff" opacity=".7"/></g>
     </g>
 </svg>
             </aside>
