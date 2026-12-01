@@ -1,0 +1,16 @@
+{
+  "name": "BKV MUN Kulübü",
+  "short_name": "BKV MUN",
+  "description": "MUN Kulübü Bilgi ve Yönetim Paneli",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff5f5",
+  "theme_color": "#b91c28",
+  "orientation": "any",
+  "lang": "tr",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "Logo.jpg", "sizes": "any", "type": "image/jpeg", "purpose": "any" }
+  ]
+}
