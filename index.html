@@ -4069,8 +4069,8 @@ body.ui-modern.ui-fresh #main-sidebar {
                 <div class="lg-blob b1"></div><div class="lg-blob b2"></div><div class="lg-blob b3"></div>
                 <div class="lg-particles" aria-hidden="true"></div>
                 <div class="lg-hero">
-                    <div class="lg-kicker"><i class="lg-live"></i>Bilgi ve Yönetim Paneli</div>
-                    <div class="lg-headline" role="heading" aria-level="2">Diplomasinin, sesin ve emeğin <em>tek panelde.</em></div>
+                    <div class="lg-kicker"><i class="lg-live"></i>BKV MUN Kulübü</div>
+                    <div class="lg-headline" role="heading" aria-level="2">Komitenin, etkinliğin ve emeğin <em>tek panelde.</em></div>
                     <div class="lg-type-row"><span>Şimdi takip et:</span><b class="lg-type">Komite Takibi</b></div>
                     <p class="lg-lead">Komite, konferans, forum ve münazara çalışmalarını birlikte kaydet, takip et, paylaş.</p>
                     <ul class="lg-feats">
@@ -4611,48 +4611,36 @@ body.ui-modern.ui-fresh #main-sidebar {
                             </div>
                             <div class="bokashi-quick-tags">
                                 <span class="bokashi-tag-pill">🌐 Model Birleşmiş Milletler</span>
-                                <span class="bokashi-tag-pill">🌍 Model Birleşmiş Milletler</span>
                                 <span class="bokashi-tag-pill">📜 Parlamenter Prosedür</span>
                             </div>
                         </div><img class="pb-badge" src="poweredbyicon.png" alt="Powered by" draggable="false" onerror="this.style.display='none'"></div>
 
-                        <div class="bokashi-stats-grid">
-                            <div class="bokashi-stat-box stat-blue">
-                                <div class="stat-icon-wrap">🏛️</div>
-                                <div class="stat-content">
-                                    <span class="stat-num" id="stat-bokashi-aktif">0</span>
-                                    <span class="stat-title">Hazırlıktaki Komiteler</span>
-                                    <span class="stat-sub">Konferansa Hazırlanıyor</span>
-                                </div>
-                            </div>
-                            <div class="bokashi-stat-box stat-green">
-                                <div class="stat-icon-wrap">🎉</div>
-                                <div class="stat-content">
-                                    <span class="stat-num" id="stat-bokashi-tamam">0</span>
-                                    <span class="stat-title">Oturuma Hazır Komiteler</span>
-                                    <span class="stat-sub">Hazırlık Süresi Doldu</span>
-                                </div>
-                            </div>
-                            <div class="bokashi-stat-box stat-amber">
-                                <div class="stat-icon-wrap">👥</div>
-                                <div class="stat-content">
-                                    <span class="stat-num" id="stat-bokashi-atik">0 Delege</span>
-                                    <span class="stat-title">Toplam Delege Sayısı</span>
-                                    <span class="stat-sub">Tüm Komitelerde</span>
-                                </div>
-                            </div>
-                            <div class="bokashi-stat-box stat-purple">
-                                <div class="stat-icon-wrap">📜</div>
-                                <div class="stat-content">
-                                    <span class="stat-num" id="stat-bokashi-sivi">0 Oturum</span>
-                                    <span class="stat-title">Tamamlanan Oturumlar</span>
-                                    <span class="stat-sub">Çalışma &amp; Simülasyon</span>
-                                </div>
-                            </div>
-                        </div>
+                        
                     </div>
 
-                    <div class="bokashi-form-card glass">
+                    <div class="sub-tabs" data-sub-scope="bokashi">
+                        <button class="sub-tab on" data-sub="liste" id="sub-bokashi-liste">📋 Komiteler</button>
+                        <button class="sub-tab" data-sub="yeni">➕ Yeni Komite</button>
+                        <button class="sub-tab" data-sub="ozet">📊 Özet</button>
+                        <button class="sub-tab" data-sub="arac">🧰 Araçlar &amp; Kurallar</button>
+                    </div>
+                    <div class="sub-pane" data-scope="bokashi" data-pane="liste"><div class="bokashi-list-section">
+                        <div class="bokashi-list-header">
+                            <div class="list-title-wrap">
+                                <h3 style="margin: 0; color: #9b1001; font-size: 18px; display: flex; align-items: center; gap: 8px;">
+                                    <span>📋</span> Takipteki Komiteler
+                                </h3>
+                                <span class="list-badge" id="bokashi-toplam-sayi">0 Komite Listeleniyor</span>
+                            </div>
+                            <div class="bokashi-filter-bar">
+                                <button class="bokashi-filter-btn active" id="btn-bokashi-filter-all" onclick="setBokashiFilter('ALL', this)">Tümü</button>
+                                <button class="bokashi-filter-btn" id="btn-bokashi-filter-active" onclick="setBokashiFilter('ACTIVE', this)">⏳ Hazırlıkta</button>
+                                <button class="bokashi-filter-btn" id="btn-bokashi-filter-completed" onclick="setBokashiFilter('COMPLETED', this)">🎉 Hazır Olanlar</button>
+                            </div>
+                        </div>
+                        <div id="bokashi-liste" class="bokashi-cards-grid"></div>
+                    </div></div>
+                    <div class="sub-pane" data-scope="bokashi" data-pane="yeni" style="display:none"><div class="bokashi-form-card glass" id="bokashi-form-card">
                         <div class="bokashi-card-title-row">
                             <div class="card-icon-badge">✨</div>
                             <div>
@@ -4711,26 +4699,43 @@ body.ui-modern.ui-fresh #main-sidebar {
                                 <span>🚀 Komiteyi Başlat</span>
                             </button>
                         </div>
-                    </div>
-
-                    <div class="bokashi-list-section">
-                        <div class="bokashi-list-header">
-                            <div class="list-title-wrap">
-                                <h3 style="margin: 0; color: #9b1001; font-size: 18px; display: flex; align-items: center; gap: 8px;">
-                                    <span>📋</span> Takipteki Komiteler
-                                </h3>
-                                <span class="list-badge" id="bokashi-toplam-sayi">0 Komite Listeleniyor</span>
+                    </div></div>
+                    <div class="sub-pane" data-scope="bokashi" data-pane="ozet" style="display:none"><div class="bokashi-stats-grid">
+                            <div class="bokashi-stat-box stat-blue">
+                                <div class="stat-icon-wrap">🏛️</div>
+                                <div class="stat-content">
+                                    <span class="stat-num" id="stat-bokashi-aktif">0</span>
+                                    <span class="stat-title">Hazırlıktaki Komiteler</span>
+                                    <span class="stat-sub">Konferansa Hazırlanıyor</span>
+                                </div>
                             </div>
-                            <div class="bokashi-filter-bar">
-                                <button class="bokashi-filter-btn active" id="btn-bokashi-filter-all" onclick="setBokashiFilter('ALL', this)">Tümü</button>
-                                <button class="bokashi-filter-btn" id="btn-bokashi-filter-active" onclick="setBokashiFilter('ACTIVE', this)">⏳ Hazırlıkta</button>
-                                <button class="bokashi-filter-btn" id="btn-bokashi-filter-completed" onclick="setBokashiFilter('COMPLETED', this)">🎉 Hazır Olanlar</button>
+                            <div class="bokashi-stat-box stat-green">
+                                <div class="stat-icon-wrap">🎉</div>
+                                <div class="stat-content">
+                                    <span class="stat-num" id="stat-bokashi-tamam">0</span>
+                                    <span class="stat-title">Oturuma Hazır Komiteler</span>
+                                    <span class="stat-sub">Hazırlık Süresi Doldu</span>
+                                </div>
                             </div>
-                        </div>
-                        <div id="bokashi-liste" class="bokashi-cards-grid"></div>
-                    </div>
+                            <div class="bokashi-stat-box stat-amber">
+                                <div class="stat-icon-wrap">👥</div>
+                                <div class="stat-content">
+                                    <span class="stat-num" id="stat-bokashi-atik">0 Delege</span>
+                                    <span class="stat-title">Toplam Delege Sayısı</span>
+                                    <span class="stat-sub">Tüm Komitelerde</span>
+                                </div>
+                            </div>
+                            <div class="bokashi-stat-box stat-purple">
+                                <div class="stat-icon-wrap">📜</div>
+                                <div class="stat-content">
+                                    <span class="stat-num" id="stat-bokashi-sivi">0 Oturum</span>
+                                    <span class="stat-title">Tamamlanan Oturumlar</span>
+                                    <span class="stat-sub">Çalışma &amp; Simülasyon</span>
+                                </div>
+                            </div>
+                        </div></div>
 
-                    <div class="bokashi-tools-grid">
+                    <div class="sub-pane" data-scope="bokashi" data-pane="arac" style="display:none"><div class="bokashi-tools-grid">
                         <div class="card glass bokashi-tool-card">
                             <div class="card-icon-badge">⏱️</div>
                             <h3 class="tool-title">Konuşmacı Listesi Süre Hesaplayıcı</h3>
@@ -4789,7 +4794,7 @@ body.ui-modern.ui-fresh #main-sidebar {
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div></div>
 
                     <div class="card glass bokashi-waste-guide-card">
                         <div style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="toggleBokashiWasteGuide()">
@@ -4841,6 +4846,7 @@ body.ui-modern.ui-fresh #main-sidebar {
                         <div class="ur-head">
                             <div class="pb-top"><div class="pb-text"><h2>🏆 Konferanslar &amp; Ödüller</h2>
                             <p>Konferansı ve katılım edisyonunu seçin; bütçeyi, hazırlık çalışmalarını ve ödül/sonuçları kaydedin, maliyet ve başarı analizini izleyin.</p></div><img class="pb-badge" src="poweredbyicon.png" alt="Powered by" draggable="false" onerror="this.style.display='none'"></div>
+                            <div class="ur-selbar">
                             <div class="ur-row">
                                 <select id="ur-urun-sec" class="aero-input" title="Konferans"></select>
                                 <input type="text" id="ur-urun-diger" class="aero-input" placeholder="Konferans adını yazın (örn. BKVMUN 2026)" style="display:none;">
@@ -4850,6 +4856,7 @@ body.ui-modern.ui-fresh #main-sidebar {
                                 <button class="aero-btn btn-green" data-act="donem-yeni">➕ Yeni Edisyon</button>
                                 <button class="aero-btn" data-act="donem-duzenle" id="ur-btn-dduz">✏️ Düzenle</button>
                                 <button class="aero-btn btn-red" data-act="donem-sil" id="ur-btn-dsil">🗑️ Sil</button>
+                            </div>
                             </div>
                         </div>
 
@@ -4880,21 +4887,28 @@ body.ui-modern.ui-fresh #main-sidebar {
                         <div class="ur-head">
                             <div class="pb-top"><div class="pb-text"><h2>📚 Gündem Bankası</h2>
                             <p>Komite gündem maddeleri ve kaynakları: türü, eklenme tarihi, hazırlık seviyesi, ilgili konferans dönemi ve kaynak sayısı.</p></div><img class="pb-badge" src="poweredbyicon.png" alt="Powered by" draggable="false" onerror="this.style.display='none'"></div>
-                            <div class="ur-row">
-                                <button class="aero-btn btn-green" data-sact="yeni">➕ Yeni Gündem Ekle</button>
-                                <button class="aero-btn" data-sact="csv">⬇️ CSV (Excel) İndir</button>
-                            </div>
                         </div>
                         <div class="ur-panel" id="sd-form" style="display:none;"></div>
-                        <div class="ur-sum" id="sd-ozet"></div>
-                        <div class="ur-panel"><h3>🗓️ Konferans Takvimi <span style="font-weight:600; color:#9c7b78; font-size:12px;">(her ay ilgili gündem sayısı)</span></h3><div id="sd-takvim"></div></div>
+                        <div class="sub-tabs" data-sub-scope="gundem">
+                            <button class="sub-tab on" data-sub="liste">📋 Gündemler</button>
+                            <button class="sub-tab" data-sub="takvim">🗓️ Takvim &amp; Özet</button>
+                        </div>
+                        <div class="sub-pane" data-scope="gundem" data-pane="liste">
                         <div class="ur-filter">
                             <input type="search" id="sd-q" class="aero-input" placeholder="🔍 Gündem, komite, kaynak ara…">
                             <select id="sd-f-kind" class="aero-input"><option value="">Tüm türler</option><option>Güncel Gündem</option><option>Klasik Gündem</option><option>Kriz Senaryosu</option></select>
                             <select id="sd-f-cat" class="aero-input"><option value="">Tüm kategoriler</option></select>
                             <select id="sd-f-durum" class="aero-input"><option value="">Tüm durumlar</option><option value="simdi">🗓️ Bu ay konferans var</option><option value="dikkat">⚠️ Dikkat gerekenler</option></select>
+                            <button class="aero-btn btn-green sd-tb-btn" data-sact="yeni">➕ Yeni Gündem</button>
+                            <button class="aero-btn sd-tb-btn" data-sact="csv">⬇️ CSV</button>
                         </div>
                         <div id="sd-liste" class="ur-list"></div>
+                        </div>
+                        <div class="sub-pane" data-scope="gundem" data-pane="takvim" style="display:none">
+                            <div class="ur-sum" id="sd-ozet"></div>
+                            <div class="ur-panel"><h3>🗓️ Konferans Takvimi <span style="font-weight:600; color:#9c7b78; font-size:12px;">(her ay ilgili gündem sayısı)</span></h3><div id="sd-takvim"></div></div>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -5466,13 +5480,15 @@ body.ui-modern.ui-fresh #main-sidebar {
                         <div style="display:flex; flex-direction:column; gap:9px;">
                             <input type="text" id="ev-name" class="aero-input" placeholder="Etkinlik adı (Örn: BKVMUN 2026 Konferansı)" maxlength="90">
                             <div style="display:flex; gap:9px; flex-wrap:wrap;">
-                                <input type="date" id="ev-date" class="aero-input" style="flex:1 1 140px;">
+                                <input type="date" id="ev-date" class="aero-input" style="flex:1 1 140px;" title="Başlangıç tarihi" oninput="evDaysHint()">
+                                <input type="number" id="ev-days" class="aero-input" placeholder="Kaç gün sürecek?" min="1" max="60" step="1" value="1" style="flex:1 1 140px;" title="Etkinliğin süreceği gün sayısı" oninput="evDaysHint()">
                                 <input type="text" id="ev-place" class="aero-input" placeholder="Yer" maxlength="80" style="flex:1 1 140px;">
                             </div>
                             <div style="display:flex; gap:9px; flex-wrap:wrap;">
                                 <input type="number" id="ev-fee" class="aero-input" placeholder="Etkinlik ücreti (TL)" min="0" step="0.01" style="flex:1 1 140px;">
                                 <input type="number" id="ev-cap" class="aero-input" placeholder="Kontenjan (boş = sınırsız)" min="0" style="flex:1 1 140px;">
                             </div>
+                            <div id="ev-days-hint" style="display:none; font-size:12px; font-weight:700; color:#9b1001; margin-top:-3px;"></div>
                             <input type="text" id="ev-iban" class="aero-input" placeholder="Ödeme bilgisi (IBAN / hesap sahibi / açıklama)" maxlength="160">
                             <textarea id="ev-note" class="aero-input" placeholder="Not (isteğe bağlı)" rows="2" maxlength="300" style="resize:vertical;"></textarea>
                             <div style="display:flex; gap:9px;">
@@ -7457,7 +7473,7 @@ body.ui-modern.ui-fresh #main-sidebar {
             if (gradeBadge && roleBadge) {
                 if (isFounder) {
                     gradeBadge.style.display = 'none';
-                    roleBadge.innerText = "👑 Kurucu";
+                    roleBadge.innerText = "👑 Yazılım Sahibi";
                     roleBadge.style.background = "linear-gradient(to bottom, #ff2830, #ff000c)";
                     roleBadge.style.color = "#fff";
                 } else if (isAdmin) {
@@ -7537,7 +7553,7 @@ body.ui-modern.ui-fresh #main-sidebar {
                 if (isFounder) {
                     // Resim 2'deki gibi Kurucu için sınıf rozeti gizlenir, tek başına turuncu Kurucu rozeti parlar
                     modernGradeBadge.style.display = 'none';
-                    modernRoleBadge.innerText = "👑 Kurucu";
+                    modernRoleBadge.innerText = "👑 Yazılım Sahibi";
                     modernRoleBadge.style.background = "#f50b15";
                 } else if (isAdmin) {
                     const isTeacher = grade.toLowerCase().includes('öğretmen');
@@ -7634,7 +7650,7 @@ body.ui-modern.ui-fresh #main-sidebar {
                             </select>
                         `;
                     } else {
-                        roleControlHtml = `<span style="font-size: 11px; background: rgba(0,0,0,0.1); padding: 4px 8px; border-radius: 12px; font-weight: bold;">${roleText}${isKurucu ? ' (Kurucu)' : ''}</span>`;
+                        roleControlHtml = `<span style="font-size: 11px; background: rgba(0,0,0,0.1); padding: 4px 8px; border-radius: 12px; font-weight: bold;">${roleText}${isKurucu ? ' (Yazılım Sahibi)' : ''}</span>`;
                     }
 
                     let deleteHtml = (isAdmin && (!isKurucu || isSelf)) ?
@@ -17768,6 +17784,9 @@ window.marulApplyImgGen();
     var money = function(n){ n = Number(n) || 0; return n.toLocaleString('tr-TR', {minimumFractionDigits: (n % 1 ? 2 : 0), maximumFractionDigits: 2}) + ' TL'; };
     var uid = function(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
     var fmtDate = function(d){ if (!d) return ''; var p = String(d).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : d; };
+    var daysOf = function(e){ var n = parseInt(e && e.days); return n >= 1 ? n : 1; };
+    var endDate = function(d, n){ if (!d) return ''; var p = String(d).split('-'); if (p.length !== 3) return ''; var t = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + (n || 1) - 1)); return t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') + '-' + String(t.getUTCDate()).padStart(2, '0'); };
+    var rangeTxt = function(e){ var n = daysOf(e); if (!e.date) return n + ' gün'; return n > 1 ? fmtDate(e.date) + ' – ' + fmtDate(endDate(e.date, n)) + ' (' + n + ' gün)' : fmtDate(e.date) + ' (1 gün)'; };
     var curEv = function(){ return events.find(function(e){ return e.id === selId; }) || null; };
     var evParts = function(){ return parts.filter(function(p){ return p.eventId === selId; }); };
     function msg(id, text, ok){ var el = $(id); if (!el) return; if (!text) { el.style.display = 'none'; return; } el.className = 'form-message ' + (ok ? 'form-success' : 'form-error'); el.innerText = text; el.style.display = 'block'; }
@@ -17801,7 +17820,7 @@ window.marulApplyImgGen();
     function render(){
         var admin = isAdmin(); if (admin) startParts();
         var sel = $('ev-select'); if (!sel) return;
-        sel.innerHTML = events.length ? events.map(function(e){ return '<option value="' + esc(e.id) + '"' + (e.id === selId ? ' selected' : '') + '>' + esc(e.name) + (e.date ? ' · ' + fmtDate(e.date) : '') + '</option>'; }).join('') : '<option value="">— Henüz etkinlik yok —</option>';
+        sel.innerHTML = events.length ? events.map(function(e){ return '<option value="' + esc(e.id) + '"' + (e.id === selId ? ' selected' : '') + '>' + esc(e.name) + (e.date ? ' · ' + fmtDate(e.date) : '') + (daysOf(e) > 1 ? ' · ' + daysOf(e) + ' gün' : '') + '</option>'; }).join('') : '<option value="">— Henüz etkinlik yok —</option>';
         var mn = $('ev-member-note'), ml = $('ev-member-list');
         if (mn) mn.style.display = admin ? 'none' : 'block';
         renderStats(admin); renderEvents(admin);
@@ -17824,14 +17843,14 @@ window.marulApplyImgGen();
         if (!ev) { el.innerHTML = ''; return; }
         var c = counts();
         var box = function(t, v, col){ return '<div style="background:rgba(255,255,255,.75); border:1px solid rgba(209,21,2,.2); border-radius:12px; padding:10px 12px;"><div style="font-size:11.5px; opacity:.75; font-weight:700;">' + t + '</div><div style="font-size:19px; font-weight:900; color:' + (col || '#9b1001') + ';">' + v + '</div></div>'; };
-        var h = box('💰 Etkinlik Ücreti', money(ev.fee));
+        var h = box('📆 Süre', daysOf(ev) + ' gün' + (ev.date && daysOf(ev) > 1 ? '<div style="font-size:11px; font-weight:700; opacity:.75; margin-top:2px;">' + fmtDate(ev.date) + ' – ' + fmtDate(endDate(ev.date, daysOf(ev))) + '</div>' : '')) + box('💰 Etkinlik Ücreti', money(ev.fee));
         if (admin) h += box('👥 Kayıtlı', c.total + (c.cap ? ' / ' + c.cap : '')) + box('✅ Ödeyen', c.paid, '#2e7d32') + box('⏳ Ödemeyen', c.unpaid, '#e65100') + box('💵 Toplanan', money(c.got), '#2e7d32') + box('🧾 Bekleyen', money(c.left), '#e65100');
         el.innerHTML = h;
     }
     function eventCard(e, admin){
         var active = e.id === selId;
         return '<div style="background:rgba(255,255,255,.8); border:1px solid ' + (active ? '#d11502' : 'rgba(209,21,2,.2)') + '; border-radius:12px; padding:10px 12px; display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;">' +
-            '<div style="min-width:0;"><b style="color:#9b1001;">' + esc(e.name) + '</b><div style="font-size:12px; opacity:.8;">' + (e.date ? '📅 ' + fmtDate(e.date) + ' ' : '') + (e.place ? '📍 ' + esc(e.place) + ' ' : '') + '💰 ' + money(e.fee) + (e.cap ? ' · Kontenjan ' + esc(e.cap) : '') + '</div>' +
+            '<div style="min-width:0;"><b style="color:#9b1001;">' + esc(e.name) + '</b><div style="font-size:12px; opacity:.8;">' + '📅 ' + esc(rangeTxt(e)) + ' ' + (e.place ? '📍 ' + esc(e.place) + ' ' : '') + '💰 ' + money(e.fee) + (e.cap ? ' · Kontenjan ' + esc(e.cap) : '') + '</div>' +
             (e.iban ? '<div style="font-size:11.5px; opacity:.75;">🏦 ' + esc(e.iban) + '</div>' : '') + (e.note ? '<div style="font-size:11.5px; opacity:.75;">' + esc(e.note) + '</div>' : '') + '</div>' +
             (admin ? '<div style="display:flex; gap:6px;"><button class="aero-btn" style="padding:4px 9px; font-size:12px;" onclick="evSelect(\'' + esc(e.id) + '\')">Seç</button><button class="aero-btn" style="padding:4px 9px; font-size:12px;" onclick="evEditEvent(\'' + esc(e.id) + '\')">✏️</button><button class="aero-btn btn-red" style="padding:4px 9px; font-size:12px;" onclick="evDeleteEvent(\'' + esc(e.id) + '\')">🗑️</button></div>' : '') + '</div>';
     }
@@ -17869,10 +17888,17 @@ window.marulApplyImgGen();
 
     // ---- Etkinlik işlemleri
     window.evSelect = function(id){ selId = id; try { localStorage.setItem('bkvSelEvent', id); } catch(e) {} render(); };
-    window.evResetEventForm = function(){ editEvId = ''; ['ev-name','ev-date','ev-place','ev-fee','ev-cap','ev-iban','ev-note'].forEach(function(i){ $(i).value = ''; }); $('ev-form-title').innerText = '➕ Yeni Etkinlik'; };
+    window.evDaysHint = function(){
+        var h = $('ev-days-hint'); if (!h) return;
+        var n = parseInt($('ev-days').value), d = $('ev-date').value;
+        if (!n || n < 1) { h.style.display = 'none'; return; }
+        h.style.display = 'block';
+        h.innerText = d && n > 1 ? '📆 ' + n + ' gün sürecek · bitiş: ' + fmtDate(endDate(d, n)) : '📆 ' + n + ' gün sürecek';
+    };
+    window.evResetEventForm = function(){ editEvId = ''; ['ev-name','ev-date','ev-place','ev-fee','ev-cap','ev-iban','ev-note'].forEach(function(i){ $(i).value = ''; }); $('ev-days').value = 1; window.evDaysHint(); $('ev-form-title').innerText = '➕ Yeni Etkinlik'; };
     window.evEditEvent = function(id){
         var e = events.find(function(x){ return x.id === id; }); if (!e) return; editEvId = id;
-        $('ev-name').value = e.name || ''; $('ev-date').value = e.date || ''; $('ev-place').value = e.place || ''; $('ev-fee').value = e.fee != null ? e.fee : ''; $('ev-cap').value = e.cap || ''; $('ev-iban').value = e.iban || ''; $('ev-note').value = e.note || '';
+        $('ev-name').value = e.name || ''; $('ev-date').value = e.date || ''; $('ev-days').value = daysOf(e); window.evDaysHint(); $('ev-place').value = e.place || ''; $('ev-fee').value = e.fee != null ? e.fee : ''; $('ev-cap').value = e.cap || ''; $('ev-iban').value = e.iban || ''; $('ev-note').value = e.note || '';
         $('ev-form-title').innerText = '✏️ Etkinliği Düzenle'; try { $('ev-name').scrollIntoView({behavior: 'smooth', block: 'center'}); } catch(x) {}
     };
     window.evSaveEvent = async function(){
@@ -17881,7 +17907,8 @@ window.marulApplyImgGen();
         var fee = parseFloat($('ev-fee').value); if (isNaN(fee) || fee < 0) return alert('Etkinlik ücretini yazın (ücretsizse 0).');
         var id = editEvId || uid('ev_');
         var old = events.find(function(x){ return x.id === id; }) || {};
-        var data = {name: name, date: $('ev-date').value, place: $('ev-place').value.trim(), fee: fee, cap: parseInt($('ev-cap').value) || 0, iban: $('ev-iban').value.trim(), note: $('ev-note').value.trim(), createdAt: old.createdAt || Date.now(), updatedAt: Date.now()};
+        var days = parseInt($('ev-days').value); if (isNaN(days) || days < 1 || days > 60) return alert('Etkinliğin kaç gün süreceğini 1 ile 60 arasında yazın.');
+        var data = {name: name, date: $('ev-date').value, days: days, place: $('ev-place').value.trim(), fee: fee, cap: parseInt($('ev-cap').value) || 0, iban: $('ev-iban').value.trim(), note: $('ev-note').value.trim(), createdAt: old.createdAt || Date.now(), updatedAt: Date.now()};
         try { await window.setDoc(window.doc(window.db, 'events', id), data); selId = id; try { localStorage.setItem('bkvSelEvent', id); } catch(e) {} window.evResetEventForm(); if (window.showNotification) showNotification('✅ Etkinlik kaydedildi.', 'success'); }
         catch(err) { console.error(err); alert('Kaydedilemedi: ' + (err.message || err)); }
     };
@@ -17996,7 +18023,7 @@ window.marulApplyImgGen();
     };
     window.evExport = function(){
         var ev = curEv(); if (!ev) return alert('Önce bir etkinlik seçin.');
-        var rows = evParts().map(function(p, i){ return {'#': i + 1, 'Ad Soyad': p.name, 'Sınıf / Okul': p.grade || '', 'Telefon': p.phone || '', 'Veli / 2. Telefon': p.phone2 || '', 'E-posta': p.email || '', 'Ödeme Durumu': p.paid ? 'Ödedi' : 'Ödemedi', 'Ödenen Tutar (TL)': p.paid ? (p.paidAmount || ev.fee) : 0, 'Yöntem': p.method || '', 'Dekont No': p.receiptNo || '', 'Dekont': p.receipt ? (isPdf(p.receipt) ? 'Var (PDF)' : 'Var (görsel)') : 'Yok', 'Ödeme Tarihi': p.paidAt ? new Date(p.paidAt).toLocaleDateString('tr-TR') : '', 'Not': p.note || ''}; });
+        var rows = evParts().map(function(p, i){ return {'#': i + 1, 'Etkinlik': ev.name, 'Süre (gün)': daysOf(ev), 'Tarih Aralığı': ev.date ? rangeTxt(ev) : '', 'Ad Soyad': p.name, 'Sınıf / Okul': p.grade || '', 'Telefon': p.phone || '', 'Veli / 2. Telefon': p.phone2 || '', 'E-posta': p.email || '', 'Ödeme Durumu': p.paid ? 'Ödedi' : 'Ödemedi', 'Ödenen Tutar (TL)': p.paid ? (p.paidAmount || ev.fee) : 0, 'Yöntem': p.method || '', 'Dekont No': p.receiptNo || '', 'Dekont': p.receipt ? (isPdf(p.receipt) ? 'Var (PDF)' : 'Var (görsel)') : 'Yok', 'Ödeme Tarihi': p.paidAt ? new Date(p.paidAt).toLocaleDateString('tr-TR') : '', 'Not': p.note || ''}; });
         if (!rows.length) return alert('Bu etkinlikte katılımcı yok.');
         try { var ws = XLSX.utils.json_to_sheet(rows), wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Katılımcılar'); XLSX.writeFile(wb, 'Katilimcilar_' + String(ev.name).replace(/[^\wığüşöçİĞÜŞÖÇ]+/g, '_') + '.xlsx'); }
         catch(err) { alert('Excel oluşturulamadı: ' + (err.message || err)); }
@@ -19722,6 +19749,58 @@ window.marulApplyImgGen();
       var map = { 'cmt-e-ad':'add-ekip', 'cmt-d-ad':'add-del', 'cmt-d-ulke':'add-del', 'cmt-d-okul':'add-del', 'cmt-g-ad':'add-link', 'cmt-g-url':'add-link' };
       if (map[ev.target.id]) { ev.preventDefault(); acts[map[ev.target.id]](ev.target); }
     }
+  });
+})();
+</script>
+
+
+<!-- ===== SADELEŞTİRME v2: alt sekmeler ===== -->
+<style>
+.sub-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px;padding:5px;background:rgba(255,255,255,.7);border:1px solid #f3d6d3;border-radius:14px;width:fit-content;max-width:100%}
+.sub-tab{border:0;background:transparent;color:#8a3b34;font-weight:800;font-size:13px;padding:8px 16px;border-radius:10px;cursor:pointer;font-family:inherit;transition:all .18s}
+.sub-tab:hover{background:#ffe9e6}
+.sub-tab.on{background:linear-gradient(135deg,#d11502,#9b1001);color:#fff;box-shadow:0 4px 12px rgba(155,16,1,.28)}
+/* Komiteler: başlık küçük, açıklama gizli */
+#tab-bokashi .bokashi-main-desc,#tab-bokashi .bokashi-quick-tags{display:none !important}
+#tab-bokashi .bokashi-header-card{padding-bottom:12px !important}
+#tab-bokashi .bokashi-stats-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr)) !important;gap:10px !important}
+#tab-bokashi .bokashi-form-card{margin-top:0}
+/* Konferanslar & Gündem: açıklamalar gizli, kartlar ince */
+#tab-uretim .ur-head p,#tab-tohum .ur-head p{display:none}
+#tab-uretim .ur-wrap,#tab-tohum .ur-wrap{gap:8px}
+#tab-uretim .ur-head,#tab-tohum .ur-head{padding:10px 16px}
+.ur-selbar{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:flex-start}
+.ur-selbar .ur-row{flex:1 1 340px;margin-top:6px}
+.ur-sum{grid-template-columns:repeat(auto-fit,minmax(125px,1fr)) !important;gap:8px !important}
+.ur-sum-card{padding:8px 11px !important;border-radius:12px !important}
+.ur-sum-card .vl{font-size:15px !important;margin-top:2px !important}
+#tab-tohum .ur-filter{margin:0 0 8px;align-items:center}
+#tab-tohum .ur-filter>#sd-q{flex:3 1 240px}
+#tab-tohum .ur-filter>select{flex:1 1 140px}
+#tab-tohum .ur-filter>.sd-tb-btn{flex:0 0 auto;padding:9px 14px;font-size:12.5px;white-space:nowrap}
+</style>
+<script>
+(function(){
+  function setSub(scope,name){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sub-scope="'+scope+'"] .sub-tab'),function(b){ b.classList.toggle('on', b.getAttribute('data-sub')===name); });
+    Array.prototype.forEach.call(document.querySelectorAll('.sub-pane[data-scope="'+scope+'"]'),function(p){ p.style.display = p.getAttribute('data-pane')===name ? '' : 'none'; });
+    if (name==='yeni' && scope==='bokashi'){ try{ var f=document.getElementById('bokashi-ad'); if(f) f.focus({preventScroll:true}); }catch(e){} }
+  }
+  window.subTabSet = setSub;
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.sub-tab'); if(!b) return;
+    var bar=b.closest('[data-sub-scope]'); if(!bar) return;
+    setSub(bar.getAttribute('data-sub-scope'), b.getAttribute('data-sub'));
+  });
+  function count(){ try { return (JSON.parse(localStorage.getItem('bkvBokashi'))||[]).length; } catch(e){ return 0; } }
+  function label(){ var b=document.getElementById('sub-bokashi-liste'); if(b) b.textContent='📋 Komiteler'+(count()?' ('+count()+')':''); }
+  window.addEventListener('load',function(){
+    var rb=window.renderBokashi, touched=false;
+    if(typeof rb==='function'){ window.renderBokashi=function(){ var r=rb.apply(this,arguments); label(); return r; }; }
+    var be=window.bokashiEkle;
+    if(typeof be==='function'){ window.bokashiEkle=async function(){ var n=count(); var r=await be.apply(this,arguments); if(count()>n) setSub('bokashi','liste'); return r; }; }
+    label();
+    if(count()===0) setSub('bokashi','yeni');
   });
 })();
 </script>
