@@ -13116,6 +13116,9 @@ body.ui-modern.ui-fresh #main-sidebar {
                                     <span class="meta-pill meta-type">📂 ${atikTuru}</span>
                                     <span class="meta-pill meta-weight">👥 ${agirlik}</span>
                                     <span class="meta-pill meta-owner">👤 ${sorumlu}</span>
+                                    <span class="meta-pill">🎓 ${(dongu.akademikEkip||[]).length} Akademik</span>
+                                    <span class="meta-pill">🧑‍💼 ${(dongu.delegeler||[]).length} Delege</span>
+                                    <span class="meta-pill">📘 ${(dongu.studyGuides||[]).length} Study Guide</span>
                                 </div>
                             </div>
                             <span class="bokashi-stage-badge ${stageClass}">${durumMetni}</span>
@@ -13141,6 +13144,9 @@ body.ui-modern.ui-fresh #main-sidebar {
                     <div class="bokashi-card-actions">
                         <button class="bokashi-action-btn btn-harvest-tea" onclick="bokashiSiviHasatEkle('${dongu.id}')" title="Komitede bir çalışma/simülasyon oturumu tamamlandığında tıklayın">
                             <span>📜 Oturum Tamamla (${siviSayisi})</span>
+                        </button>
+                        <button class="bokashi-action-btn btn-team" onclick="cmtTeamOpen('${dongu.id}')" title="Akademik ekip, delegeler ve study guide">
+                            <span>👥 Ekip &amp; Study Guide</span>
                         </button>
                         <button class="bokashi-action-btn btn-delete-bucket" onclick="bokashiSil('${dongu.id}')" title="Bu komiteyi sistemden kaldır">
                             <span>🗑️ Sil</span>
@@ -19528,5 +19534,196 @@ window.marulApplyImgGen();
 })();
 </script>
 
+
+<!-- ===== KOMİTE: Akademik Ekip • Delegeler • Study Guide paneli ===== -->
+<style>
+.btn-team{background:#fff1f0;color:#9b1001;border-color:#f7b4ad}
+.btn-team:hover{background:#ffe0dc;transform:translateY(-1px)}
+#cmt-team-modal{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;background:rgba(30,10,10,.55);padding:14px;backdrop-filter:blur(3px)}
+#cmt-team-modal .cmt-box{width:min(760px,100%);max-height:92vh;display:flex;flex-direction:column;background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden;font-family:inherit}
+#cmt-team-modal .cmt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 20px;background:linear-gradient(135deg,#b91c28,#8a0e0e);color:#fff}
+#cmt-team-modal .cmt-head h3{margin:0;font-size:17px;font-weight:800}
+#cmt-team-modal .cmt-head small{opacity:.85;font-size:12px}
+#cmt-team-modal .cmt-x{background:rgba(255,255,255,.2);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}
+#cmt-team-modal .cmt-tabs{display:flex;gap:6px;padding:10px 14px 0;border-bottom:1px solid #eee;background:#fff8f7;overflow-x:auto}
+#cmt-team-modal .cmt-tab{border:0;background:transparent;padding:9px 14px;border-radius:10px 10px 0 0;font-weight:800;font-size:13px;color:#7a4a46;cursor:pointer;white-space:nowrap}
+#cmt-team-modal .cmt-tab.on{background:#fff;color:#9b1001;box-shadow:0 -2px 0 #b91c28 inset}
+#cmt-team-modal .cmt-body{padding:16px 20px 20px;overflow-y:auto}
+#cmt-team-modal .cmt-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#cmt-team-modal .cmt-row>*{flex:1 1 150px;min-width:0}
+#cmt-team-modal input,#cmt-team-modal select,#cmt-team-modal textarea{padding:9px 11px;border:1px solid #e3c9c6;border-radius:10px;font-size:13px;font-family:inherit;box-sizing:border-box;width:100%}
+#cmt-team-modal .cmt-btn{flex:0 0 auto;border:0;background:#b91c28;color:#fff;font-weight:800;font-size:13px;padding:9px 16px;border-radius:10px;cursor:pointer;width:auto}
+#cmt-team-modal .cmt-btn.alt{background:#fff1f0;color:#9b1001;border:1px solid #f7b4ad}
+#cmt-team-modal .cmt-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #f1dcda;border-radius:12px;margin-bottom:6px;background:#fffafa}
+#cmt-team-modal .cmt-item .nm{font-weight:750;font-size:13.5px;color:#2a1514;overflow-wrap:anywhere}
+#cmt-team-modal .cmt-item .sub{font-size:12px;color:#8a6a67}
+#cmt-team-modal .cmt-item .grow{flex:1;min-width:0}
+#cmt-team-modal .cmt-mini{border:1px solid #f0c9c5;background:#fff;color:#9b1001;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer}
+#cmt-team-modal .cmt-mini.del{color:#c62834}
+#cmt-team-modal .cmt-empty{text-align:center;color:#a38a87;font-size:13px;padding:18px 0}
+#cmt-team-modal .cmt-note{font-size:12px;color:#8a6a67;margin:4px 0 12px}
+#cmt-team-modal .cmt-h{font-weight:800;font-size:14px;color:#9b1001;margin:14px 0 8px}
+</style>
+<div id="cmt-team-modal" role="dialog" aria-modal="true">
+  <div class="cmt-box">
+    <div class="cmt-head"><div><h3 id="cmt-title">Komite</h3><small id="cmt-sub"></small></div><button class="cmt-x" data-act="close" aria-label="Kapat">✕</button></div>
+    <div class="cmt-tabs">
+      <button class="cmt-tab" data-tab="ekip">🎓 Akademik Ekip</button>
+      <button class="cmt-tab" data-tab="del">🧑‍💼 Delegeler</button>
+      <button class="cmt-tab" data-tab="sg">📘 Study Guide</button>
+    </div>
+    <div class="cmt-body" id="cmt-body"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var MAX_RAW = 650 * 1024; // base64 şişmesi + Firestore 1 MB belge sınırı için
+  var cur = null, tab = 'ekip';
+  function $(i){ return document.getElementById(i); }
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function notify(m,t){ if (typeof window.showNotification === 'function') window.showNotification(m, t || 'info'); }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function list(){ try { return JSON.parse(localStorage.getItem('bkvBokashi')) || []; } catch(e){ return []; } }
+  function getC(){ return list().find(function(c){ return String(c.id) === String(cur); }); }
+  function allowed(){ return typeof window.checkMemberActionPermission !== 'function' || window.checkMemberActionPermission(); }
+
+  // Komite kaydını (yerel + bulut) güncelle. fn(c) komiteyi değiştirir.
+  async function mutate(fn, fields){
+    var l = list(), c = l.find(function(x){ return String(x.id) === String(cur); });
+    if (!c) return false;
+    fn(c);
+    localStorage.setItem('bkvBokashi', JSON.stringify(l));
+    if (typeof window.renderBokashi === 'function') window.renderBokashi();
+    render();
+    try {
+      var up = {}; fields.forEach(function(k){ up[k] = c[k] || []; });
+      await window.updateDoc(window.doc(window.db, 'committees', String(c.id)), up);
+    } catch(e){ console.warn('Komite ekip kaydı bulut hatası:', e); notify('Bu cihaza kaydedildi ancak buluta iletilemedi: ' + (e.message || e), 'warning'); }
+    return true;
+  }
+
+  function render(){
+    var c = getC(); if (!c) return;
+    $('cmt-title').textContent = c.ad || 'Komite';
+    $('cmt-sub').textContent = (c.atikTuru || '') + ' • Hedef delege sayısı: ' + (c.agirlik || '-');
+    Array.prototype.forEach.call(document.querySelectorAll('#cmt-team-modal .cmt-tab'), function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
+    var h = '';
+    if (tab === 'ekip') {
+      var e = c.akademikEkip || [];
+      h += '<div class="cmt-row"><input id="cmt-e-ad" placeholder="Ad Soyad"><select id="cmt-e-rol"><option>Başkan</option><option>Eş Başkan</option><option>Akademik Asistan</option><option>Akademik Danışman</option><option>Diğer</option></select><button class="cmt-btn" data-act="add-ekip">＋ Ekle</button></div>';
+      h += e.length ? e.map(function(x){ return '<div class="cmt-item"><div class="grow"><div class="nm">'+esc(x.ad)+'</div><div class="sub">'+esc(x.rol)+'</div></div><button class="cmt-mini del" data-act="del-ekip" data-id="'+esc(x.id)+'">Sil</button></div>'; }).join('') : '<div class="cmt-empty">Henüz akademik ekip üyesi eklenmedi.</div>';
+    } else if (tab === 'del') {
+      var d = c.delegeler || [], hedef = parseInt(c.agirlik) || 0;
+      h += '<div class="cmt-note"><b>' + d.length + '</b>' + (hedef ? ' / ' + hedef : '') + ' delege kayıtlı</div>';
+      h += '<div class="cmt-row"><input id="cmt-d-ad" placeholder="Delege Ad Soyad"><input id="cmt-d-ulke" placeholder="Temsil ettiği ülke / kurum"><input id="cmt-d-okul" placeholder="Okul (isteğe bağlı)"><button class="cmt-btn" data-act="add-del">＋ Ekle</button></div>';
+      h += '<div class="cmt-h">📋 Toplu ekle</div><div class="cmt-note">Her satıra bir delege yazın: <b>Ad Soyad, Ülke, Okul</b> (ülke ve okul boş bırakılabilir). Excel\'den kopyalayıp yapıştırabilirsiniz.</div>';
+      h += '<textarea id="cmt-d-toplu" rows="4" placeholder="Ayşe Yılmaz, Fransa, BKV&#10;Mehmet Demir, Japonya"></textarea><div style="margin:8px 0 14px"><button class="cmt-btn alt" data-act="add-toplu">Satırları Ekle</button></div>';
+      h += d.length ? d.map(function(x){ return '<div class="cmt-item"><div class="grow"><div class="nm">'+esc(x.ad)+'</div><div class="sub">'+esc([x.ulke,x.okul].filter(Boolean).join(' • ') || '—')+'</div></div><button class="cmt-mini del" data-act="del-del" data-id="'+esc(x.id)+'">Sil</button></div>'; }).join('') : '<div class="cmt-empty">Henüz delege eklenmedi.</div>';
+    } else {
+      var g = c.studyGuides || [];
+      h += '<div class="cmt-h" style="margin-top:0">📎 Belge yükle</div><div class="cmt-note">PDF, Word veya PowerPoint — en fazla ' + Math.round(MAX_RAW/1024) + ' KB. Daha büyük dosyalar için aşağıdan Drive/bağlantı ekleyin.</div>';
+      h += '<div class="cmt-row"><input type="file" id="cmt-g-file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.odt"></div>';
+      h += '<div class="cmt-h">🔗 Bağlantı ekle (Drive, OneDrive…)</div><div class="cmt-row"><input id="cmt-g-ad" placeholder="Başlık (örn. Study Guide – UNSC)"><input id="cmt-g-url" placeholder="https://…"><button class="cmt-btn" data-act="add-link">＋ Ekle</button></div>';
+      h += '<div class="cmt-h">📚 Eklenenler</div>';
+      h += g.length ? g.map(function(x){
+        var sub = x.tur === 'link' ? 'Bağlantı' : (esc(x.ad2||'') + ' ' + Math.round((x.boyut||0)/1024) + ' KB');
+        return '<div class="cmt-item"><div class="grow"><div class="nm">📘 '+esc(x.ad)+'</div><div class="sub">'+sub+' • '+esc(x.tarih||'')+'</div></div><button class="cmt-mini" data-act="open-g" data-id="'+esc(x.id)+'">'+(x.tur==='link'?'Aç':'İndir')+'</button><button class="cmt-mini del" data-act="del-g" data-id="'+esc(x.id)+'">Sil</button></div>';
+      }).join('') : '<div class="cmt-empty">Henüz study guide eklenmedi.</div>';
+    }
+    $('cmt-body').innerHTML = h;
+  }
+
+  function val(i){ var e = $(i); return e ? e.value.trim() : ''; }
+
+  var acts = {
+    close: function(){ $('cmt-team-modal').style.display = 'none'; cur = null; },
+    'add-ekip': function(){
+      var ad = val('cmt-e-ad'); if (!ad) return notify('Lütfen ad soyad girin.', 'warning');
+      if (!allowed()) return;
+      var rol = $('cmt-e-rol').value;
+      mutate(function(c){ (c.akademikEkip = c.akademikEkip || []).push({ id: uid(), ad: ad, rol: rol }); }, ['akademikEkip']);
+    },
+    'del-ekip': function(el){ if (!allowed()) return; var id = el.getAttribute('data-id'); mutate(function(c){ c.akademikEkip = (c.akademikEkip||[]).filter(function(x){ return x.id !== id; }); }, ['akademikEkip']); },
+    'add-del': function(){
+      var ad = val('cmt-d-ad'); if (!ad) return notify('Lütfen delege adını girin.', 'warning');
+      if (!allowed()) return;
+      var ulke = val('cmt-d-ulke'), okul = val('cmt-d-okul');
+      mutate(function(c){ (c.delegeler = c.delegeler || []).push({ id: uid(), ad: ad, ulke: ulke, okul: okul }); }, ['delegeler']);
+    },
+    'add-toplu': function(){
+      var t = val('cmt-d-toplu'); if (!t) return notify('Önce satırları yapıştırın.', 'warning');
+      if (!allowed()) return;
+      var rows = t.split(/\r?\n/).map(function(l){ return l.split(/\t|,|;/).map(function(x){ return x.trim(); }); }).filter(function(r){ return r[0]; });
+      mutate(function(c){ c.delegeler = c.delegeler || []; rows.forEach(function(r){ c.delegeler.push({ id: uid(), ad: r[0], ulke: r[1] || '', okul: r[2] || '' }); }); }, ['delegeler']);
+      notify(rows.length + ' delege eklendi.', 'success');
+    },
+    'del-del': function(el){ if (!allowed()) return; var id = el.getAttribute('data-id'); mutate(function(c){ c.delegeler = (c.delegeler||[]).filter(function(x){ return x.id !== id; }); }, ['delegeler']); },
+    'add-link': function(){
+      var ad = val('cmt-g-ad'), url = val('cmt-g-url');
+      if (!/^https?:\/\//i.test(url)) return notify('Bağlantı http:// veya https:// ile başlamalı.', 'warning');
+      if (!allowed()) return;
+      mutate(function(c){ (c.studyGuides = c.studyGuides || []).push({ id: uid(), ad: ad || 'Study Guide', tur: 'link', url: url, tarih: new Date().toLocaleDateString('tr-TR') }); }, ['studyGuides']);
+    },
+    'open-g': async function(el){
+      var id = el.getAttribute('data-id'), c = getC(); if (!c) return;
+      var g = (c.studyGuides || []).find(function(x){ return x.id === id; }); if (!g) return;
+      if (g.tur === 'link') { window.open(g.url, '_blank', 'noopener'); return; }
+      try {
+        var snap = await window.getDoc(window.doc(window.db, 'committee_files', id));
+        if (!snap.exists()) return notify('Dosya bulutta bulunamadı.', 'warning');
+        var a = document.createElement('a'); a.href = snap.data().data; a.download = g.ad2 || g.ad || 'study-guide'; document.body.appendChild(a); a.click(); a.remove();
+      } catch(e){ notify('Dosya indirilemedi: ' + (e.message || e), 'error'); }
+    },
+    'del-g': function(el){
+      if (!allowed()) return;
+      var id = el.getAttribute('data-id'), c = getC(); if (!c) return;
+      var g = (c.studyGuides || []).find(function(x){ return x.id === id; });
+      var go = async function(){
+        await mutate(function(c){ c.studyGuides = (c.studyGuides||[]).filter(function(x){ return x.id !== id; }); }, ['studyGuides']);
+        if (g && g.tur !== 'link') { try { await window.deleteDoc(window.doc(window.db, 'committee_files', id)); } catch(e){ console.warn(e); } }
+      };
+      if (typeof window.showCustomConfirm === 'function') window.showCustomConfirm('Belgeyi Sil', 'Bu study guide kaldırılsın mı?', go); else if (confirm('Bu study guide kaldırılsın mı?')) go();
+    }
+  };
+
+  function fileChosen(inp){
+    var f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
+    if (!allowed()) return;
+    if (f.size > MAX_RAW) return notify('Dosya çok büyük (' + Math.round(f.size/1024) + ' KB). En fazla ' + Math.round(MAX_RAW/1024) + ' KB; küçültün ya da bağlantı olarak ekleyin.', 'warning');
+    var r = new FileReader();
+    r.onerror = function(){ notify('Dosya okunamadı.', 'error'); };
+    r.onload = async function(){
+      var id = uid(), cid = cur, data = String(r.result || '');
+      notify('⏳ Belge yükleniyor…', 'info');
+      try {
+        await window.setDoc(window.doc(window.db, 'committee_files', id), { committeeId: String(cid), ad: f.name, tur: f.type || '', data: data, createdAt: Date.now() });
+      } catch(e){ return notify('Belge buluta yüklenemedi: ' + (e.message || e), 'error'); }
+      await mutate(function(c){ (c.studyGuides = c.studyGuides || []).push({ id: id, ad: f.name.replace(/\.[^.]+$/, ''), ad2: f.name, tur: 'dosya', boyut: f.size, tarih: new Date().toLocaleDateString('tr-TR') }); }, ['studyGuides']);
+      notify('📘 Study guide eklendi.', 'success');
+    };
+    r.readAsDataURL(f);
+  }
+
+  window.cmtTeamOpen = function(id){ cur = id; tab = 'ekip'; $('cmt-team-modal').style.display = 'flex'; render(); };
+
+  document.addEventListener('click', function(ev){
+    var m = $('cmt-team-modal'); if (!m || m.style.display !== 'flex') return;
+    if (ev.target === m) return acts.close();
+    var t = ev.target.closest && ev.target.closest('[data-tab]');
+    if (t && m.contains(t)) { tab = t.getAttribute('data-tab'); return render(); }
+    var b = ev.target.closest && ev.target.closest('[data-act]');
+    if (b && m.contains(b) && acts[b.getAttribute('data-act')]) acts[b.getAttribute('data-act')](b);
+  });
+  document.addEventListener('change', function(ev){ if (ev.target && ev.target.id === 'cmt-g-file') fileChosen(ev.target); });
+  document.addEventListener('keydown', function(ev){
+    var m = $('cmt-team-modal'); if (!m || m.style.display !== 'flex') return;
+    if (ev.key === 'Escape') return acts.close();
+    if (ev.key === 'Enter' && ev.target && ev.target.tagName === 'INPUT') {
+      var map = { 'cmt-e-ad':'add-ekip', 'cmt-d-ad':'add-del', 'cmt-d-ulke':'add-del', 'cmt-d-okul':'add-del', 'cmt-g-ad':'add-link', 'cmt-g-url':'add-link' };
+      if (map[ev.target.id]) { ev.preventDefault(); acts[map[ev.target.id]](ev.target); }
+    }
+  });
+})();
+</script>
 </body>
 </html>
