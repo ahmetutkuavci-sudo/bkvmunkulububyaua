@@ -9,8 +9,16 @@
   "theme_color": "#b91c28",
   "orientation": "any",
   "lang": "tr",
-  "categories": ["education", "productivity"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "icons": [
-    { "src": "Logo.jpg", "sizes": "any", "type": "image/jpeg", "purpose": "any" }
+    {
+      "src": "Logo.jpg",
+      "sizes": "1005x1005",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
   ]
 }
