@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BKV MUN Kulübü - Kullanım Kılavuzu & Sistem Rehberi</title>
+<link rel="icon" type="image/jpeg" href="Logo.jpg">
+<style>
+:root{--primary:#b91c1c;--primary-dark:#7f1d1d;--primary-light:#fee2e2;--secondary:#0284c7;--secondary-dark:#0369a1;--secondary-light:#e0f2fe;--text-main:#1e293b;--text-muted:#64748b;--bg-page:#f8fafc;--bg-card:#fff;--border:#e2e8f0;--radius:12px;--shadow:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -2px rgba(0,0,0,.05)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg-page);color:var(--text-main);line-height:1.65;font-size:15px}
+.top-navbar{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;z-index:100}
+.brand-container{display:flex;align-items:center;gap:12px}
+.brand-logo{width:38px;height:38px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+.brand-title{font-size:16px;font-weight:800;color:var(--primary-dark);letter-spacing:-.3px}
+.nav-actions{display:flex;gap:10px;flex-wrap:nowrap;align-items:center}
+.btn-action{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .2s;white-space:nowrap}
+.btn-print{background:var(--primary);color:#fff}.btn-print:hover{background:var(--primary-dark);transform:translateY(-1px)}
+.btn-back{background:#fff;color:var(--primary-dark);border:1px solid var(--primary-dark)}
+@media(max-width:700px){.top-navbar{flex-wrap:wrap;row-gap:8px;padding:10px 14px}.brand-container{flex:1 1 100%}.nav-actions{flex:1 1 100%;gap:8px}.nav-actions .btn-action{padding:8px 12px;font-size:12.5px}}
+.layout-container{max-width:1240px;margin:0 auto;padding:30px 20px;display:grid;grid-template-columns:290px 1fr;gap:30px;align-items:start}
+.sidebar-toc{position:sticky;top:80px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - 100px);overflow-y:auto}
+.toc-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid var(--primary-light)}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:3px}
+.toc-link{display:block;padding:6px 10px;color:var(--text-main);text-decoration:none;font-size:13px;font-weight:600;border-radius:6px;transition:all .15s}
+.toc-link:hover{background:var(--primary-light);color:var(--primary-dark);padding-left:13px}
+.content-area{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:40px;box-shadow:var(--shadow);min-width:0}
+.doc-header{text-align:center;padding-bottom:30px;border-bottom:2px solid var(--border);margin-bottom:40px}
+.doc-header img{width:80px;height:80px;border-radius:16px;margin-bottom:15px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.doc-title{font-size:27px;font-weight:900;color:var(--primary-dark);line-height:1.25;margin-bottom:8px}
+.doc-subtitle{font-size:15px;color:var(--text-muted);font-weight:500;margin-bottom:15px}
+.doc-meta-pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.meta-pill{background:var(--primary-light);color:var(--primary-dark);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid rgba(185,28,28,.2)}
+.meta-pill-blue{background:var(--secondary-light);color:var(--secondary-dark);border-color:rgba(2,132,199,.25)}
+section{margin-bottom:48px;scroll-margin-top:90px}
+h2{font-size:20px;font-weight:850;color:var(--primary-dark);margin-bottom:16px;display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1.5px solid var(--border)}
+h3{font-size:16px;font-weight:750;color:#1e293b;margin:22px 0 10px;display:flex;align-items:center;gap:6px}
+p{margin-bottom:14px;color:#334155}
+ul,ol{margin:0 0 16px 22px;color:#334155}li{margin-bottom:6px}
+.callout{border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;border-left:4px solid;background:#f8fafc;line-height:1.6}
+.callout-info{background:#f0f9ff;border-color:#0284c7;color:#0369a1}
+.callout-success{background:#f0fdf4;border-color:#16a34a;color:#15803d}
+.callout-warn{background:#fffbeb;border-color:#d97706;color:#b45309}
+.callout-danger{background:#fef2f2;border-color:#ef4444;color:#b91c1c}
+.callout strong{display:block;margin-bottom:4px;font-size:14.5px}
+.table-responsive{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;text-align:left}
+th{background:#f1f5f9;color:#1e293b;font-weight:750;padding:10px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border);color:#334155;vertical-align:top}
+tr:last-child td{border-bottom:none}tr:nth-child(even){background:#fafafa}
+.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:800;text-transform:uppercase}
+.badge-admin{background:#fee2e2;color:#b91c1c}.badge-all{background:#dcfce7;color:#15803d}.badge-warn{background:#fef3c7;color:#d97706}.badge-purple{background:#f3e8ff;color:#7e22ce}
+.step-container{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.step-item{display:flex;gap:14px;background:#f8fafc;padding:12px 16px;border-radius:8px;border:1px solid var(--border);align-items:flex-start}
+.step-num{background:var(--primary);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;margin-top:2px}
+.step-content strong{color:#1e293b;display:block;margin-bottom:2px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:18px 0}
+.feature-card{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.feature-card h4{margin:0;color:var(--primary-dark);font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.feature-card p{margin:0;font-size:13px;color:#475569}
+.callout-admin{background:#fdf2f8;border-color:#db2777;color:#9d174d}
+h4{font-size:14.5px;font-weight:700;color:#334155;margin:14px 0 6px}
+.badge-user{background:#e0f2fe;color:#0369a1}
+code{background:#f1f5f9;color:#0f172a;padding:2px 6px;border-radius:5px;font-family:Consolas,monospace;font-size:12.5px}
+@media print{body{background:#fff;font-size:11pt}.top-navbar,.sidebar-toc,.btn-action{display:none!important}.layout-container{display:block;padding:0;max-width:100%}.content-area{border:none;box-shadow:none;padding:0}section{page-break-inside:avoid;margin-bottom:28px}h2{border-bottom:2px solid #7f1d1d}}
+@media(max-width:900px){.layout-container{grid-template-columns:1fr}.sidebar-toc{display:none}.content-area{padding:24px 18px}.doc-title{font-size:22px}}
+</style>
+</head>
+<body>
+
+<header class="top-navbar">
+  <div class="brand-container">
+    <img src="Logo.jpg" alt="Kulüp Logosu" class="brand-logo" onerror="this.style.display='none'">
+    <div class="brand-title">BKV MUN Kulübü</div>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-action btn-back" onclick="guideBack()"><span>←</span> Uygulamaya Dön</button>
+    <button class="btn-action btn-print" onclick="window.print()"><span>📄</span> PDF Olarak Kaydet / Yazdır</button>
+  </div>
+</header>
+
+<div class="layout-container">
+<aside class="sidebar-toc">
+  <div class="toc-title">Rehber İçindekiler</div>
+  <ul class="toc-list">
+    <li><a href="#sec-yenilikler" class="toc-link">⭐ Yenilikler (Neler Değişti?)</a></li>
+    <li><a href="#sec-giris" class="toc-link">1. Giriş ve Genel Bakış</a></li>
+    <li><a href="#sec-yetkiler" class="toc-link">2. Roller ve Yetki Matrisi</a></li>
+    <li><a href="#sec-arayuz" class="toc-link">3. Giriş, Arayüz & Profilim</a></li>
+    <li><a href="#sec-dashboard" class="toc-link">4. Anasayfa, Görevler, Notlar & Alınacaklar</a></li>
+    <li><a href="#sec-portal" class="toc-link">5. Yönetim & Öğrenci Portalı</a></li>
+    <li><a href="#sec-komite" class="toc-link">6. Komiteler</a></li>
+    <li><a href="#sec-konferans" class="toc-link">7. Konferanslar & Ödüller</a></li>
+    <li><a href="#sec-gundem" class="toc-link">8. Gündem Bankası</a></li>
+    <li><a href="#sec-etkinlik" class="toc-link">9. Etkinlikler: Bilet, Ödeme, Barkod & Kasa</a></li>
+    <li><a href="#sec-belgeler" class="toc-link">10. Belgeler & Sertifika Düzenleyici</a></li>
+    <li><a href="#sec-analitik" class="toc-link">11. Tablo & Grafikler</a></li>
+    <li><a href="#sec-ayarlar" class="toc-link">12. Ayarlar & Güvenlik</a></li>
+    <li><a href="#sec-bulut" class="toc-link">13. Bulut, PWA & Bildirimler</a></li>
+    <li><a href="#sec-ai" class="toc-link">🦅 14. Eagle Ai Asistanı</a></li>
+    <li><a href="#sec-sss" class="toc-link">15. Sıkça Sorulan Sorular</a></li>
+  </ul>
+</aside>
+
+<main class="content-area">
+<div class="doc-header">
+  <img src="Logo.jpg" alt="Logo" onerror="this.style.display='none'">
+  <h1 class="doc-title">BİLGİ VE YÖNETİM SİSTEMİ</h1>
+  <div class="doc-subtitle">BKV MUN Kulübü — Resmi Kullanım Kılavuzu ve Sistem Rehberi</div>
+  <div class="doc-meta-pills">
+    <span class="meta-pill">🌐 Model Birleşmiş Milletler</span>
+    <span class="meta-pill meta-pill-blue">☁️ Google Cloud Firestore Realtime</span>
+    <span class="meta-pill">📱 PWA Çevrimdışı Destekli</span>
+    <span class="meta-pill">🖥️ İki Arayüz &amp; Renk Temaları</span>
+    <span class="meta-pill meta-pill-blue">🔔 Mesaj Bildirimleri</span>
+    <span class="meta-pill">🔒 Rol &amp; Cihaz Güvenliği</span>
+    <span class="meta-pill meta-pill-blue">🦅 Eagle Ai Asistanı</span>
+  </div>
+</div>
+
+<!-- YENİLİKLER -->
+<section id="sec-yenilikler">
+  <h2><span>⭐</span> Yenilikler: Bu Sürümde Neler Var?</h2>
+  <p>Bu kılavuz, kulübün MUN yönetim paneline göre hazırlanmıştır. Başlıca özellikler ve ilgili bölümler:</p>
+  <div class="table-responsive"><table>
+    <thead><tr><th>Özellik</th><th>Açıklama</th><th>Ayrıntı</th></tr></thead>
+    <tbody>
+      <tr><td><strong>🏛️ Komiteler</strong> <span class="badge badge-purple">Yeni</span></td><td>Komite, delege sayısı ve konferansa kadar hazırlık sürecinin canlı takibi; konuşmacı listesi süre hesaplayıcısı ve parlamenter dil rehberi.</td><td><a href="#sec-komite">Bölüm 6</a></td></tr>
+      <tr><td><strong>🏆 Konferanslar &amp; Ödüller</strong> <span class="badge badge-purple">Yeni</span></td><td>Konferans/edisyon bazında bütçe, hazırlık çalışmaları ve ödül/sonuç kayıtları; maliyet ve net sonuç analizi.</td><td><a href="#sec-konferans">Bölüm 7</a></td></tr>
+      <tr><td><strong>📚 Gündem Bankası</strong> <span class="badge badge-purple">Yeni</span></td><td>Gündem maddeleri, kaynaklar, hazırlık seviyesi ve konferans takvimi; uyarı rozetleri.</td><td><a href="#sec-gundem">Bölüm 8</a></td></tr>
+      <tr><td><strong>🎟️ Etkinlik Biletleri &amp; Ödeme Takibi</strong> <span class="badge badge-purple">Yeni</span></td><td>Etkinlik oluşturma, katılımcı iletişim bilgileri, ödeme durumu ve dekont (görsel/PDF) kaydı.</td><td><a href="#sec-etkinlik">Bölüm 9</a></td></tr>
+      <tr><td><strong>🏷️ Barkod, Satış Kasası &amp; Stok</strong> <span class="badge badge-purple">Yeni</span></td><td>Etkinlikler sekmesinde barkod oluşturma/yazdırma, kamera veya USB okuyucu ile satış kasası, otomatik stok düşümü, satış geçmişi ve ciro takibi.</td><td><a href="#sec-etkinlik">Bölüm 9</a></td></tr>
+      <tr><td><strong>📁 Belgeler</strong> <span class="badge badge-purple">Yeni</span></td><td>Tutanak, dilekçe, dekont gibi belgelerin PDF/resim olarak yüklenmesi, görüntülenmesi ve indirilmesi.</td><td><a href="#sec-belgeler">Bölüm 10</a></td></tr>
+      <tr><td><strong>🎓 Sertifika Düzenleyici</strong> <span class="badge badge-purple">Yeni</span></td><td>Katılım, başarı, teşekkür ve derece sertifikaları; hazır tasarımlar veya kendi şablonun; isim listesiyle toplu PDF/PNG üretimi.</td><td><a href="#sec-belgeler">Bölüm 10</a></td></tr>
+      <tr><td><strong>📷 Profil Fotoğrafı &amp; Bilgi Düzenleme</strong> <span class="badge badge-purple">Yeni</span></td><td>Profilim penceresinden fotoğraf yükleme, ad/sınıf ve şifre güncelleme; yöneticiler üyelerin bilgilerini düzenleyebilir.</td><td><a href="#sec-arayuz">Bölüm 3</a></td></tr>
+      <tr><td><strong>👥 Çoklu Sorumlu &amp; Çoklu Alıcı</strong> <span class="badge badge-purple">Yeni</span></td><td>Bir göreve birden fazla kişi atanabilir; mesajlar birden fazla kişiye aynı anda gönderilebilir.</td><td><a href="#sec-dashboard">Bölüm 4</a></td></tr>
+      <tr><td><strong>📊 Gelişmiş Tablo Görüntüleyici</strong> <span class="badge badge-warn">Değişti</span></td><td>Excel dosyaları renk, yazı tipi, kenarlık ve birleştirmeler korunarak açılır; yöneticiler biçimlendirip düzenleyebilir.</td><td><a href="#sec-analitik">Bölüm 11</a></td></tr>
+      <tr><td><strong>🦅 Eagle Ai</strong> <span class="badge badge-purple">Yeni</span></td><td>Asistanın güncel adı (eski adları Marul Ai ve EcoMind AI). Terra model ailesi, sesli sohbet (Terra Live), resim yükleme/üretme, hatırlatıcılar, mesaj gönderme ve tüm menülere okuma erişimi.</td><td><a href="#sec-ai">Bölüm 14</a></td></tr>
+      <tr><td><strong>🔔 Arka Plan Bildirimleri</strong> <span class="badge badge-warn">Değişti</span></td><td>Uygulama kapalıyken bile (izin verildiyse) yeni mesaj bildirimi alınabilir.</td><td><a href="#sec-bulut">Bölüm 13</a></td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- 1 -->
+<section id="sec-giris">
+  <h2><span>🌐</span> 1. Giriş ve Genel Bakış</h2>
+  <p><strong>BKV MUN Kulübü Bilgi ve Yönetim Sistemi</strong>; BJK-Kabataş Vakfı Özel Okulları MUN Kulübü'nün komite hazırlıklarını, konferans katılımlarını ve ödüllerini, gündem/kaynak bankasını, etkinlik biletlerini, ödemelerini ve mağaza satışlarını, yoklama, görev ve kulüp içi mesajlaşma trafiğini tek merkezden kayıt altına alan ve yöneten bir platformdur.</p>
+  <div class="callout callout-info"><strong>Sistemin Temel Amacı:</strong>
+    Kulüp öğretmenlerinin ve öğrencilerinin tüm süreçlere şeffaf, gerçek zamanlı ve eşit biçimde katılmasını sağlamak; kâğıt kullanımını azaltarak diplomasi, araştırma ve konuşma çalışmalarının kayıtlarını güvenle saklamaktır.</div>
+  <h3>Sistemin Temel Bileşenleri:</h3>
+  <div class="feature-grid">
+    <div class="feature-card"><h4>📋 Anasayfa &amp; Görevler</h4><p>4 canlı kart, günlük görev tablosu, ortak not defteri ve alınacaklar listesi.</p></div>
+    <div class="feature-card"><h4>👑 Yönetim / Öğrenci Portalı</h4><p>Mesajlar, öğrenci talepleri, yoklama ve kazanım defteri.</p></div>
+    <div class="feature-card"><h4>🏛️ Komiteler</h4><p>Komite tanımlama, delege sayısı, hazırlık ilerlemesi, süre hesaplayıcı ve prosedür rehberi.</p></div>
+    <div class="feature-card"><h4>🏆 Konferanslar &amp; Ödüller</h4><p>Edisyon bazlı bütçe, hazırlık ve ödül/sonuç kayıtları ile analiz.</p></div>
+    <div class="feature-card"><h4>📚 Gündem Bankası</h4><p>Gündem maddeleri, kaynak sayısı, hazırlık seviyesi ve konferans takvimi.</p></div>
+    <div class="feature-card"><h4>🎟️ Etkinlikler</h4><p>Etkinlik ücreti, katılımcı listesi, ödeme ve dekont takibi; barkod, satış kasası ve stok.</p></div>
+    <div class="feature-card"><h4>📁 Belgeler</h4><p>Kulüp belgelerinin PDF/resim arşivi ve Sertifika Düzenleyici.</p></div>
+    <div class="feature-card"><h4>📊 Tablo &amp; Grafikler</h4><p>Delege, satış cirosu ve yoklama grafikleri ile Excel görüntüleyici/düzenleyici.</p></div>
+    <div class="feature-card"><h4>🦅 Eagle Ai</h4><p>MUN, diplomasi ve panel rehberi; yazılı/sesli sohbet, resim, hatırlatıcı ve yönetici araçları.</p></div>
+    <div class="feature-card"><h4>⚙️ Ayarlar &amp; Güvenlik</h4><p>Duyuru, kilit/saat kısıtlaması, cihaz defteri, yapay zeka ve üye yönetimi.</p></div>
+  </div>
+  <div class="callout callout-info"><strong>🗺️ Menü Haritası:</strong>
+    📋 Anasayfa • 👑 Yönetim İşlemleri / 🎓 Öğrenci İşlemleri • 🏛️ Komiteler • 🏆 Konferanslar • 📚 Gündem Bankası • 🎟️ Etkinlikler • 📁 Belgeler • 📊 Tablo &amp; Grafikler • ⚙️ Ayarlar (yalnızca yöneticilere görünür). Üst barda kullanıcı kartı (Profilim), bulut göstergesi, Tam Ekran, BKV Akademi ve Çıkış; alt barda kayan duyuru ve saat yer alır.</div>
+</section>
+
+<!-- 2 -->
+<section id="sec-yetkiler">
+  <h2><span>👥</span> 2. Roller, Kullanıcı Türleri ve Yetki Matrisi</h2>
+  <p>Sistemde iki katmanlı yetkilendirme vardır: <strong>Kullanıcı Türü (Görev)</strong> ve <strong>Yetki Düzeyi (Rol)</strong>.</p>
+  <h3>Kullanıcı Türleri:</h3>
+  <ul>
+    <li><strong>🎓 Öğrenci:</strong> Yoklama listesine dahildir; kendisine atanan görevleri işaretler, mesajlaşır ve talep iletir.</li>
+    <li><strong>👩‍🏫 Öğretmen:</strong> Danışman öğretmenler; yoklamada öğrenci olarak yer almazlar.</li>
+    <li><strong>⚙️ Sistem Hesabı:</strong> Akıllı tahta veya kurucu profil gibi özel hesaplar.</li>
+  </ul>
+  <h3>Yetki Rolleri ve Matrisi:</h3>
+  <div class="table-responsive"><table>
+    <thead><tr><th>Özellik / İşlem</th><th>Normal Üye</th><th>Yönetici</th></tr></thead>
+    <tbody>
+      <tr><td>Giriş, Profilim, fotoğraf, şifre ve bilgi güncelleme</td><td><span class="badge badge-all">Evet</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Kayıt Ol ile hesap açma</td><td><span class="badge badge-all">Evet (Normal Üye)</span></td><td><span class="badge badge-admin">— (Hesapları yönetici de tanımlar)</span></td></tr>
+      <tr><td>Kendisine atanan görevi tamamlama</td><td><span class="badge badge-all">Evet</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Görev ekleme / düzenleme / silme</td><td><span class="badge badge-admin">Hayır</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Ortak nota ve alınacaklar listesine ekleme</td><td><span class="badge badge-all">Evet (Saat Sınırı İçinde)</span></td><td><span class="badge badge-all">Evet (Sınırsız)</span></td></tr>
+      <tr><td>Not / alınacaklar silme veya düzenleme</td><td><span class="badge badge-admin">Hayır</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Mesaj gönderme (bireysel / sınıf)</td><td><span class="badge badge-all">Evet</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Tüm kulübe duyuru, gelen mesaj silme</td><td><span class="badge badge-admin">Hayır</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Talep formları gönderme (ayrılma, mazeret, proje)</td><td><span class="badge badge-all">Evet</span></td><td><span class="badge badge-admin">— (Gereksiz)</span></td></tr>
+      <tr><td>Talep masası, yoklama, kazanım defteri</td><td><span class="badge badge-admin">Hayır (Gizli)</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Komite, Konferans, Gündem Bankası ve Belge kaydı ekleme</td><td><span class="badge badge-all">Evet</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Kayıt düzenleme / silme (Konferans, Gündem, Belge)</td><td><span class="badge badge-warn">Yalnızca kendi eklediği</span></td><td><span class="badge badge-all">Evet (hepsi)</span></td></tr>
+      <tr><td>Etkinlik oluşturma, katılımcı ve ödeme bilgileri</td><td><span class="badge badge-admin">Hayır (Yalnızca etkinlik bilgisini görür)</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Barkod oluşturma/yazdırma ve kasada satış yapma / sepeti tamamlama</td><td><span class="badge badge-all">Evet</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Barkodlu ürün tanımlama, stok düzenleme / ürün silme, satış geçmişini temizleme</td><td><span class="badge badge-admin">Hayır (Gizli)</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Sertifika Düzenleyici ile sertifika hazırlama</td><td><span class="badge badge-all">Evet</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Grafik sıfırlama (kalıcı silme)</td><td><span class="badge badge-admin">Hayır (Gizli)</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Cihaz kayıt defteri, kilit/saat kısıtlaması, kayan duyuru</td><td><span class="badge badge-admin">Hayır (Gizli)</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Üye ekleme, rol/görev değiştirme, bilgi düzenleme, silme</td><td><span class="badge badge-admin">Hayır (Gizli)</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+      <tr><td>Eagle Ai kullanımı</td><td><span class="badge badge-warn">Yönetici ayarına bağlı</span></td><td><span class="badge badge-all">Evet</span></td></tr>
+    </tbody></table></div>
+  <div class="callout callout-info"><strong>🏷️ Üst Çubuktaki Yetki Rozetleri:</strong>
+    Adının yanında <code>👑 Kurucu</code>, <code>👑 Öğretmen</code>, <code>👑 Yönetici</code> veya <code>👤 Normal Üye</code> rozeti görünür. Yönetici olmayan üyelerde <strong>Ayarlar</strong> sekmesi hiç görünmez.</div>
+</section>
+
+<!-- 3 -->
+<section id="sec-arayuz">
+  <h2><span>🎨</span> 3. Giriş, Arayüz Görünümü ve Profilim</h2>
+
+  <h3>📝 Giriş Yapma ve "Kayıt Ol":</h3>
+  <div class="step-container">
+    <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Giriş:</strong> E-posta ve şifreni yazıp <em>"Giriş Yap"</em>'a bas. Şifre alanındaki göz simgesi şifreyi gösterir/gizler; Caps Lock açıksa uyarı çıkar. Aynı cihazda tekrar şifre girmemek için <em>"Beni hatırla"</em> kutusunu işaretle.</div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Hesabın yoksa:</strong> <em>"Kulübe katıl, kayıt ol"</em> bağlantısına bas; Ad Soyad, Sınıf/Şube (öğretmense "Öğretmen"), e-posta ve şifreni girip <em>"Kayıt Ol"</em>'a bas.</div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Hesap yetkisi:</strong> Kayıt Ol ile açılan hesaplar <strong>Normal Üye</strong> olarak başlar; yönetici yetkisini kulüp yöneticisi Ayarlar &gt; Kayıtlı Üyeler'den verir. Aynı e-posta ile ikinci kayıt yapılamaz. Şifreni unuttuysan <em>"Şifremi unuttum"</em> yönergesine bak: öğretmenine veya yöneticiye başvur, yönetici sana geçici şifre oluşturabilir.</div></div>
+  </div>
+
+  <h3>🖥️ Arayüz Görünümü ve Renk Teması:</h3>
+  <p>Profilim penceresindeki <em>"Arayüz Görünümü &amp; Modu"</em> bölümünde iki düğme vardır:</p>
+  <ul>
+    <li><strong>🚀 Aviva:</strong> Solda katlanabilir simgeli yan menü (Aero 2.0) ve akıllı üst bar. Seçim yapmadıysan bu görünüm açılır.</li>
+    <li><strong>🌐 Nova:</strong> Yan menü düzenini kullanır; sade, düz ve beyaz kartlı, seçtiğin tema renginde degrade yan menülü ferah görünüm.</li>
+  </ul>
+  <p>Profilim'deki <em>"🎨 Renk Teması"</em> bölümünden <strong>Kırmızı</strong> (varsayılan), <strong>Okyanus Mavisi, Orman Yeşili, Mor Lavanta, Altın Sarısı</strong> veya <strong>Turkuaz</strong> seçebilirsin. Görünüm ve renk tercihin hesabına kaydedilir.</p>
+
+  <h3>📱 Telefonda Yan Menü (Çekmece):</h3>
+  <ul>
+    <li><strong>Açma:</strong> Üst bardaki <code>☰</code> düğmesine dokun; menü soldan bir çekmece olarak açılır.</li>
+    <li><strong>Kapatma:</strong> Menü dışına dokun, bir sekme seç ya da <code>Esc</code> tuşuna bas.</li>
+    <li><strong>Masaüstünde:</strong> Aynı <code>☰</code> düğmesi menüyü daraltır/genişletir.</li>
+  </ul>
+  <h3>🔲 Tam Ekran, 🎓 BKV Akademi, Çıkış:</h3>
+  <ul>
+    <li><strong>Tam Ekran:</strong> Akıllı tahta veya projeksiyon için; <code>F11</code> de çalışır.</li>
+    <li><strong>BKV Akademi:</strong> Çevrimiçi eğitim portalını yeni sekmede açar; oturumun etkilenmez.</li>
+    <li>Bu düğmeler menünün altındadır.</li>
+  </ul>
+
+  <h3>👤 "Profilim &amp; Kişisel Tercihler" Penceresi:</h3>
+  <p>Üst bardaki kullanıcı kartına (ad, sınıf ve rozet) tıklayınca açılır:</p>
+  <ul>
+    <li><strong>📷 Profil fotoğrafı:</strong> Fotoğraf simgesine veya <em>"Fotoğraf Yükle"</em>'ye bas; görsel otomatik kare kırpılıp küçültülür ve tüm cihazlarda güncellenir. <em>"Kaldır"</em> ile silinir.</li>
+    <li><strong>✏️ Bilgilerimi Düzenle:</strong> Ad Soyad ve Sınıf/Şube değiştirilir. E-posta değiştirilemez. Şifre değiştirmek için mevcut şifre ile (en az 4 karakterli) yeni şifreyi iki kez gir; istemiyorsan şifre alanlarını boş bırak. Adın değişirse görevlerdeki sorumlu adın da güncellenir.</li>
+    <li><strong>Arayüz Görünümü &amp; Modu:</strong> Aviva / Nova arasında tek tıkla geçiş.</li>
+    <li><strong>📲 Uygulamayı Yükle:</strong> PWA olarak kurar.</li>
+    <li><strong>🔔 Bildirimleri Aç:</strong> Bildirim iznini etkinleştirir; izin verilince <em>"🔔 Bildirimler Açık"</em> yazar.</li>
+    <li><strong>📖 Kullanım Kılavuzu</strong> ve <strong>🚪 Güvenli Çıkış Yap</strong>.</li>
+  </ul>
+
+  <h3>📲 Telefona ve Masaüstüne Yükleme (PWA):</h3>
+  <div class="step-container">
+    <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Android (Chrome):</strong> ⋮ menüsünden <em>"Ana Ekrana Ekle"</em> veya <em>"Uygulamayı Yükle"</em>.</div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>iOS (Safari):</strong> <em>"Paylaş"</em> simgesi → <em>"Ana Ekrana Ekle"</em>.</div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Masaüstü (Chrome / Edge):</strong> Adres çubuğunun sağındaki yükleme simgesine tıkla.</div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="sec-dashboard">
+  <h2><span>📋</span> 4. Anasayfa, Görevler, Notlar ve Alınacaklar</h2>
+  <h3>📊 4 Canlı Özet Kartı (yan menü görünümlerinde):</h3>
+  <ul>
+    <li><strong>📋 Aktif Görevler:</strong> Bugün tamamlanan/bekleyen görev oranı (örn. <code>3 / 5</code>); tıklayınca görev listesine kayar.</li>
+    <li><strong>👥 Toplam Delege:</strong> Komitelerdeki toplam delege sayısı; tıklayınca Komiteler açılır.</li>
+    <li><strong>🗓️ Yaklaşan Konferans:</strong> En yakın konferansa kaç gün kaldığı (Konferanslar'daki edisyon tarihlerinden); tıklayınca Konferanslar açılır.</li>
+    <li><strong>💬 Mesaj &amp; Bildirim:</strong> Okunmamış mesaj sayısı; tıklayınca gelen kutusu açılır.</li>
+  </ul>
+
+  <h3>📌 Günlük Görev Tablosu:</h3>
+  <div class="step-container">
+    <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Görev Ekleme (Yönetici):</strong> Görev metnini yaz, <em>"Sorumlu Ekle"</em> listesinden bir veya <strong>birden fazla</strong> kişi seç (her seçim kutucuk olarak eklenir, ✕ ile çıkarılır; genel görevse boş bırak) ve <em>"Ekle ➕"</em>'ya bas.</div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Düzenleme (✏️):</strong> Görevin yanındaki <em>"Düzenle"</em> ile metin ve sorumlular değiştirilir. Silme için <em>"Sil"</em> düğmesi vardır.</div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Tamamlama:</strong> Kutucuğu işaretle. Yalnızca atanan kişi(ler) veya yöneticiler işaretleyebilir.</div></div>
+    <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Günlük sıfırlama ve arşiv:</strong> Görevler her gün için ayrı kaydedilir. Tarih seçici veya <code>◀</code> <code>▶</code> ile geçmiş güne gidip o günün durumunu arşiv olarak görebilir, <em>"Bugün"</em> ile dönebilirsin.</div></div>
+    <div class="step-item"><div class="step-num">5</div><div class="step-content"><strong>Excel:</strong> <em>"📊 Excel"</em> o günün görev listesini <code>MUN_Gorevleri_GG.AA.YYYY.xlsx</code> olarak indirir.</div></div>
+  </div>
+
+  <h3>📝 Ortak Not Defteri:</h3>
+  <p>Toplantı ve komite notları yazarın adı, tarihi ve saatiyle buluta kaydedilir. <em>"💾 Dışa Aktar (Word)"</em> tüm notları <code>.doc</code> olarak indirir. Not düzenleme/silme yalnızca yöneticidedir.</p>
+
+  <h3>🛒 Alınacaklar Listesi:</h3>
+  <p>Ürün adı, miktar ve birim fiyat girilince satır toplamı ve <strong>Genel Toplam</strong> anlık hesaplanır. <em>"📊 Excel'e Aktar"</em> listeyi kulübün <strong>Malzeme Talep Formu</strong> şablonuna doldurup <code>Malzeme_Talep_Formu.xlsx</code> olarak indirir. Her forma en fazla 40 kalem sığar; fazlası otomatik olarak ayrı form dosyalarına bölünür. Silme yalnızca yöneticidedir.</p>
+  <div class="callout callout-info"><strong>📈 Grafikler nerede?</strong> Delege, satış ve yoklama grafikleri <strong>Tablo &amp; Grafikler</strong> sekmesindedir (bkz. Bölüm 11).</div>
+</section>
+
+<!-- 5 -->
+<section id="sec-portal">
+  <h2><span>💬</span> 5. Yönetim &amp; Öğrenci Portalı</h2>
+  <p>Menü adı kullanıcıya göre değişir: öğrencide <strong>"Öğrenci İşlemleri 🎓"</strong>, yöneticide <strong>"Yönetim İşlemleri 👑"</strong>.</p>
+
+  <h3>1. ✉️ Mesajlar &amp; Duyurular:</h3>
+  <ul>
+    <li><strong>Bireysel mesaj:</strong> Arama kutusuyla isim/sınıf ara, <strong>bir veya birden fazla kişiyi</strong> işaretle (<em>"Görünenleri Seç"</em> / <em>"Temizle"</em> düğmeleri ve "N kişi seçili" sayacı vardır). Çoklu mesaj her alıcıya ayrı özel mesaj olarak düşer; Gönderilenler'de tek kart görünür.</li>
+    <li><strong>Sınıf / Şube mesajı:</strong> Belirli bir sınıfa (örn. <code>10-A</code> veya <code>9</code>) kayıtlı tüm öğrencilere gider.</li>
+    <li><strong>Tüm Kulüp Duyurusu:</strong> Yalnızca yöneticilere açıktır.</li>
+    <li><strong>📥 Gelen Kutusu / 📤 Gönderilenler</strong> düğmeleriyle geçiş yapılır; <em>"🔄 Yenile"</em> listeyi tazeler. Okunmamışlar vurgulu görünür ve sayaca yansır. <em>"↩️ Yanıtla"</em> alıcıyı ve konuyu doldurur. Gelen mesajı silmek yalnızca yöneticidedir.</li>
+  </ul>
+
+  <h3>2. 📝 Öğrenci Talep Formları (Öğrenci):</h3>
+  <ul>
+    <li><strong>🔴 Kulüpten Ayrılma Talebi</strong> (gerekçe + açıklama)</li>
+    <li><strong>📄 Mazeret / İzin Bildirimi</strong> (tarih, tür, açıklama; komite çalışması veya konferans katılımı için)</li>
+    <li><strong>💡 Proje &amp; Etkinlik Önerisi</strong> (başlık, kategori, özet)</li>
+  </ul>
+  <p>Gönderilenler ve durumları (bekliyor, onaylandı, reddedildi, yönetici notu) <strong>"📋 Gönderdiğim Talepler &amp; Başvuru Durumları"</strong> bölümünde izlenir.</p>
+
+  <h3>3. 📑 Öğrenci Talep Masası (Yönetici):</h3>
+  <p>Talepler kategoriye göre filtrelenir. <em>"✅ Onayla"</em> / <em>"❌ Reddet"</em> ile öğrenciye iletilecek not girilir (boşsa standart not yazılır). <em>"💬 Mesaj Gönder"</em> o öğrenciye "Bilgilendirme: ..." konulu mesaj penceresi açar; <em>🗑️ Sil</em> onay sorar.</p>
+
+  <h3>4. 📋 Yoklama Yönetim Sistemi (Yönetici):</h3>
+  <p>Tarih seç, öğrencileri işaretle: <code>✅ Geldi</code>, <code>❌ Gelmedi</code>, <code>📝 İzinli</code>, <code>🏥 Raporlu</code>, <code>🏃 Faaliyet / Görevli</code>; her öğrenciye açıklama notu yazılabilir. <em>"Öğretmen / Sistem de görünsün"</em> tüm hesapları listeler (varsayılan yalnızca öğrenciler). <em>"💾 Excel İndir"</em> resmi yoklama listesini verir.</p>
+
+  <h3>5. 📝 Kazanım Defteri (Yönetici):</h3>
+  <p>Kulüp yıllık planı ve müfredat çerçevesindeki etkinlikler tarih, başlık ve kazanım açıklamasıyla kaydedilir, geçmiş kayıtlar listelenir ve Excel'e aktarılabilir.</p>
+</section>
+
+<!-- 6 -->
+<section id="sec-komite">
+  <h2><span>🏛️</span> 6. Komiteler</h2>
+  <p>MUN oturumlarındaki komiteleri, delege sayılarını ve konferansa kadar geçen hazırlık sürecini canlı olarak takip eder. Sayfanın üstündeki 🌐 Model Birleşmiş Milletler, ve 📜 Parlamenter Prosedür etiketleri modülün kapsamını gösterir.</p>
+  <h3>4 Canlı Gösterge (📊 Özet):</h3>
+  <ul>
+    <li><strong>🏛️ Hazırlıktaki Komiteler</strong> • <strong>🎉 Oturuma Hazır Komiteler</strong> (süresi dolanlar) • <strong>👥 Toplam Delege Sayısı</strong> • <strong>📜 Tamamlanan Oturumlar</strong></li>
+  </ul>
+  <h3>Yeni Komite Tanımlama (➕ Yeni Komite):</h3>
+  <div class="step-container">
+    <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Komite adı/gündemi ve türü:</strong> örn. <em>UNSC – Siber Savaş ve Uluslararası Hukuk</em>; tür: Genel Kurul (GA), Güvenlik Konseyi (UNSC), ECOSOC &amp; Uzman Kurul, İnsan Hakları Konseyi, Kriz Komitesi, Tarihi Komite veya MUN Oturumu.</div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Delege sayısı, başlangıç tarihi ve süre:</strong> konferansa kadar 14, 21, 28, 45 veya 60 gün.</div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Başkan / akademik ekip</strong> yazılır; çalışma kılavuzunun (study guide) paylaşıldığı işaretlenip <em>"🚀 Komiteyi Başlat"</em>'a basılır.</div></div>
+  </div>
+  <p><em>"📋 Komiteler"</em> bölümündeki liste <strong>Tümü</strong>, <strong>⏳ Hazırlıkta</strong> veya <strong>🎉 Hazır Olanlar</strong> olarak süzülür. Her kartta ilerleme çubuğu ve kalan gün görünür. <em>"📜 Oturum Tamamla"</em> bir çalışma/simülasyon oturumu bittiğinde sayaç artırır; <em>🗑️ Sil</em> komiteyi kaldırır.</p>
+  <h3>👥 Ekip &amp; Study Guide Paneli:</h3>
+  <p>Komite kartındaki <em>"👥 Ekip &amp; Study Guide"</em> düğmesi üç bölümlü bir pencere açar:</p>
+  <ul>
+    <li><strong>🎓 Akademik Ekip:</strong> Ad soyad ve görev (Başkan, Eş Başkan, Akademik Asistan, Akademik Danışman, Diğer) eklenir.</li>
+    <li><strong>🧑‍💼 Delegeler:</strong> Delege adı, temsil ettiği ülke/kurum ve okul tek tek girilir ya da her satıra "Ad Soyad, Ülke, Okul" yazılarak toplu eklenir.</li>
+    <li><strong>📘 Study Guide:</strong> PDF, Word, PowerPoint vb. dosya (en fazla 650 KB) yüklenir veya Drive / OneDrive bağlantısı eklenir.</li>
+  </ul>
+  <p>Komiteler sekmesi dört bölüme ayrılır: <strong>📋 Komiteler, ➕ Yeni Komite, 📊 Özet</strong> ve <strong>🧰 Araçlar &amp; Kurallar</strong>.</p>
+  <h3>⏱️ Konuşmacı Listesi Süre Hesaplayıcı:</h3>
+  <p>Konuşmacı (delege) sayısı ve konuşma süresini (30 / 60 / 90 / 120 / 180 sn) seç; toplam süre dakika olarak gösterilir (örn. 20 delege × 60 sn = 20 dk). Geçişler için %15-20 pay eklemen önerilir.</p>
+  <h3>📖 MUN Altın Kuralları ve Parlamenter Dil Rehberi:</h3>
+  <p>Komiteler sekmesinin "🧰 Araçlar &amp; Kurallar" bölümünde, kulüpte verimli ve saygılı bir oturum için dikkat edilecek dört temel kural yer alır:</p>
+  <ol>
+    <li><strong>Söz sırasına ve süreye uyun:</strong> Başkan söz vermeden konuşulmaz; konuşma süresi aşılmaz ve karşı tarafın konuşması kesilmez.</li>
+    <li><strong>Tez, gerekçe ve kanıt:</strong> Her iddia bir gerekçe ve örnekle desteklenir; tez net kurulur, karşı argümanlara doğrudan yanıt verilir.</li>
+    <li><strong>Saygılı üslup:</strong> Kişiye değil fikre karşı çıkılır; eleştiri kişisel saldırıya dönüşmez.</li>
+    <li><strong>Hazırlık ve kaynak:</strong> Konu iki taraftan da araştırılır; akademik, resmî veya saygın kaynaklar tercih edilir ve gösterilir.</li>
+  </ol>
+  <p><em>"🔍 Parlamenter Dil Rehberi"</em> açılır listesi kullanılacak (✅) ve kaçınılacak (❌) ifadelere örnekler sunar: örneğin bilgi sorusu (Point of Information), <em>"Delegasyonumuz bu maddeyi desteklemektedir"</em> ve Moderated Caucus önergesi doğru; birinci tekil şahısla konuşmak, kaynağı belirsiz istatistik vermek ve söz almadan konuşmak ise kaçınılacak ifadelerdir.</p>
+</section>
+
+<!-- 7 -->
+<section id="sec-konferans">
+  <h2><span>🏆</span> 7. Konferanslar &amp; Ödüller</h2>
+  <p>Kulübün katıldığı veya düzenlediği konferansların bütçesini, hazırlık çalışmalarını ve ödül/sonuçlarını kaydeder ve analiz eder.</p>
+  <h3>Konferans ve Edisyon Seçimi:</h3>
+  <ul>
+    <li><strong>Konferans:</strong> Listeden seç ya da <em>"Yeni konferans — adını kendim yazayım"</em> ile adını yaz (örn. BKVMUN 2026).</li>
+    <li><strong>Edisyon / Katılım:</strong> Seçili konferansın tüm edisyonları, edisyonsuz kayıtları veya belirli bir edisyon görüntülenir. <em>"➕ Yeni Edisyon"</em>, <em>"✏️ Düzenle"</em>, <em>"🗑️ Sil"</em> düğmeleri kullanılır. Edisyon kaydında ad, yer, delege sayısı, konferans başlangıç/bitiş tarihi, durum (Planlandı, Devam Ediyor, Tamamlandı, İptal) ve hedef ödül sayısı girilir.</li>
+  </ul>
+  <h3>Alt Sekmeler:</h3>
+  <div class="feature-grid">
+    <div class="feature-card"><h4>📊 Genel Bakış</h4><p>Hedef gerçekleşme çubuğu; bütçe kalemleri, ödül/sonuç, hazırlık kaydı, toplam maliyet, ödül/burs geliri ve net sonuç kartları; gider türüne göre maliyet grafiği ve performans ortalamaları.</p></div>
+    <div class="feature-card"><h4>💰 Bütçe</h4><p>Gider türü (kayıt ücreti, ulaşım, konaklama, yemek, kıyafet/rozet, materyal…), kalem adı, miktar, maliyet (TL) ve karşılayan (kulüp bütçesi, veli katkısı, sponsor, okul desteği).</p></div>
+    <div class="feature-card"><h4>📝 Hazırlık</h4><p>Position paper, araştırma, konuşma antrenmanı, mock debate, lobi çalışması, delege eğitimi; süre, katılanlar ve isteğe bağlı performans göstergeleri (konuşma/önerge/blok sayısı, katılım ve hazırlık puanı 0-10).</p></div>
+    <div class="feature-card"><h4>🏆 Ödüller &amp; Sonuçlar</h4><p>Outstanding Delegate, Honourable Mention, Verbal Mention, En İyi Position Paper, En İyi Delegasyon vb.; derece, kapsam (bireysel/delegasyon/akademik ekip) ve ödül/burs tutarı.</p></div>
+    <div class="feature-card"><h4>🗂️ Tüm Konferanslar</h4><p>Tüm konferansları tek tabloda karşılaştırır; satıra tıklayınca o konferansın ayrıntısı açılır.</p></div>
+  </div>
+  <h3>Dışa Aktarma:</h3>
+  <ul>
+    <li><strong>⬇️ CSV (Excel) İndir</strong> • <strong>🖨️ Rapor / Yazdır</strong> (seçili edisyonun resmi raporu).</li>
+    <li>Kayıtları düzenleme/silme, kaydı ekleyen kişide veya yöneticidedir. Anasayfadaki "Yaklaşan Konferans" kartı buradaki edisyon tarihlerini kullanır.</li>
+  </ul>
+</section>
+
+<!-- 8 -->
+<section id="sec-gundem">
+  <h2><span>📚</span> 8. Gündem Bankası</h2>
+  <p>Komite gündem maddelerini ve kaynaklarını saklar; hazırlık düzeyini ve ilgili konferans dönemini izler.</p>
+  <h3>Kayıt Alanları:</h3>
+  <ul>
+    <li><strong>Gündem maddesi</strong>, komite / alt başlık, <strong>tür</strong> (Güncel Gündem, Klasik Gündem, Kriz Senaryosu) ve <strong>kategori</strong> (Güvenlik &amp; Barış, İnsan Hakları, İklim &amp; Çevre, Ekonomi &amp; Kalkınma, Sağlık &amp; Eğitim, Uluslararası Hukuk, Diğer).</li>
+    <li>Ana kaynak, eklenme tarihi, dosya/bağlantı yeri, güncellik süresi (yıl).</li>
+    <li><strong>Kaynak sayısı</strong> (kaynak / sayfa / belge) ve asgari kaynak uyarı eşiği.</li>
+    <li><strong>Hazırlık seviyesi (%)</strong> ve son hazırlık kontrol tarihi; ilgili konferans ayları; tahmini hazırlık süresi; not.</li>
+  </ul>
+  <p>Gündem Bankası üç bölümlüdür: <strong>📋 Gündemler, ➕ Yeni Gündem</strong> ve <strong>🗓️ Takvim &amp; Özet</strong>.</p>
+  <h3>🔍 Arama ve Filtreler:</h3>
+  <p>Arama kutusu gündem, komite ve kaynak bilgisine bakar. Filtreler: tür, kategori ve durum (<em>🗓️ Bu ay konferans var</em>, <em>⚠️ Dikkat gerekenler</em>). Üstte özet kartlar (toplam gündem, bu ay konferans, dikkat gerekenler, ortalama hazırlık) bulunur.</p>
+  <h3>⚠️ Uyarı Rozetleri:</h3>
+  <ul>
+    <li><code>⌛ Güncellik süresi doldu</code> / <code>⌛ N gün kaldı</code> (90 gün veya daha az kaldıysa)</li>
+    <li><code>📉 Düşük hazırlık</code>: hazırlık seviyesi %70'in altında.</li>
+    <li><code>📚 Kaynak az</code>: kaynak sayısı asgari değere eşit veya altında.</li>
+  </ul>
+  <h3>🗓️ Konferans Takvimi ve Hızlı Düğmeler:</h3>
+  <p>Çubuk grafik her ay için ilgili gündem sayısını gösterir; içinde bulunulan ay vurgulanır. Kartlardaki <em>"➕ Kaynak Ekle"</em> kaynak sayısını artırır, <em>"📈 Hazırlığı Güncelle"</em> hazırlık yüzdesini ve kontrol tarihini günceller. <em>"⬇️ CSV (Excel) İndir"</em> tüm bankayı verir.</p>
+</section>
+
+<!-- 9 -->
+<section id="sec-etkinlik">
+  <h2><span>🎟️</span> 9. Etkinlikler: Bilet, Ödeme, Barkod &amp; Kasa</h2>
+  <p>Konferans ve kulüp etkinlikleri için ücret belirler; katılımcıları, iletişim bilgilerini ve ödeme/dekont durumlarını kaydeder. Aynı sekme, etkinlik ve mağaza ürünleri için barkod, satış kasası ve stok yönetimini de içerir.</p>
+  <h3>Etkinlik Oluşturma (Yönetici):</h3>
+  <p>Etkinlik adı, tarih, yer, <strong>etkinlik ücreti (TL)</strong>, kontenjan (boşsa sınırsız), ödeme bilgisi (IBAN / hesap sahibi / açıklama) ve not girilip <em>"💾 Etkinliği Kaydet"</em>'e basılır. Sayfanın üstündeki <em>"Etkinlik"</em> listesinden aktif etkinlik seçilir; kartlarda ✏️ düzenleme ve 🗑️ silme (etkinlikle birlikte katılımcılar da silinir) bulunur.</p>
+  <h3>Katılımcı Ekleme (Yönetici):</h3>
+  <div class="step-container">
+    <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Kişi bilgileri:</strong> Ad Soyad, sınıf/okul, telefon, e-posta, veli/2. telefon. En az telefon veya e-posta zorunludur.</div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Ödeme:</strong> <em>"✅ Ödeme yapıldı"</em> işaretlenirse tutar, yöntem (Havale/EFT, Nakit, Kredi Kartı, Diğer) ve dekont no girilir.</div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Dekont:</strong> Görsel (otomatik küçültülür) veya <strong>PDF (en fazla 600 KB)</strong> yüklenebilir; 🧾 Dekont düğmesiyle görüntülenir, PDF indirilebilir.</div></div>
+  </div>
+  <h3>Katılımcı Listesi:</h3>
+  <ul>
+    <li>Üstte kartlar: etkinlik ücreti, kayıtlı sayısı (kontenjanla), ödeyen, ödemeyen, toplanan ve bekleyen tutar.</li>
+    <li>Arama (ad, sınıf, telefon…) ve filtre: Hepsi / ✅ Ödeyenler / ⏳ Ödemeyenler.</li>
+    <li>Her katılımcıda telefon ve WhatsApp bağlantıları, <em>"✅ Ödendi yap / ↩️ Ödenmedi yap"</em>, düzenleme ve silme vardır.</li>
+    <li><em>"📥 Excel"</em> listeyi <code>Katilimcilar_&lt;etkinlik&gt;.xlsx</code> olarak indirir.</li>
+  </ul>
+  <div class="callout callout-info"><strong>🔒 Gizlilik:</strong> Katılımcı bilgileri ve ödeme kayıtları yalnızca yöneticilere görünür. Normal üyeler yalnızca etkinlik bilgilerini (ad, tarih, yer, ücret) görür.</div>
+
+  <h3>🏷️ Barkod Oluşturma ve Yazdırma:</h3>
+  <p>Aynı sekmenin altında barkod numarası yazıldığında sistem anında standart <code>CODE128</code> barkodunu çizer. <em>"Sadece Barkodu Yazdır"</em> ekranın geri kalanını gizleyip yalnızca barkod etiketini yazıcıya gönderir.</p>
+  <h3>📦 Barkodlu Ürün Tanımlama &amp; Stok (Yönetici):</h3>
+  <p>Yeni ürünün barkodu, adı, satış fiyatı, mevcut stoğu, tarihi ve son geçerlilik tarihi girilip <em>"Ürünü Veritabanına Kaydet"</em>'e basılır (ürünler veya envanter için). Barkod alanındaki <em>"Okunandan Al"</em> kasada az önce okutulan barkodu forma aktarır. Kayıtlı ürünlerde stok rengi durumu gösterir: <code>✅ yeşil</code> (6 ve üzeri), <code>⚠️ turuncu</code> (1-5 adet), <code>❌ kırmızı</code> (stok yok).</p>
+  <ul>
+    <li><strong>Stok düzenleme:</strong> Ürünün yanındaki Stok kutusuna yeni miktarı yazıp <em>"💾 Kaydet"</em>'e basın veya <code>Enter</code> kullanın (sıfır ya da daha büyük bir sayı).</li>
+    <li><strong>Ürün silme:</strong> Onay sorulur; ürün tüm cihazlardan kaldırılır.</li>
+    <li><strong>Buluta kayıt:</strong> Stok ve satışlar buluta yazılır; yenileyince eski değere dönmez. Yazılamazsa <em>"Stok buluta kaydedilemedi"</em> uyarısı çıkar; bağlantını kontrol edip işlemi tekrarla.</li>
+  </ul>
+  <h3>📷 Kamera / USB Okuyucu ile Satış Kasası:</h3>
+  <div class="step-container">
+    <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Barkodu okut:</strong> <em>"Kamerayı Aç 📷"</em> ile telefon/tablet kamerasını veya USB okuyucuyu kullan. Ürün bulununca bip sesi çalar.</div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Bilgi kartı:</strong> Ürün adı, fiyat, kalan stok, tarih ve son geçerlilik görünür; stok yoksa kırmızı uyarı çıkar.</div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Sepet:</strong> Satış adedini seçip <em>"🛒 Sepete Ekle"</em>'ye bas; birden fazla ürün biriktirilebilir.</div></div>
+    <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>✅ Satışı Tamamla:</strong> Sepet tutarı tahsil edilmiş sayılır, adetler stoktan <strong>anında ve kalıcı olarak</strong> düşer ve satış geçmişine eklenir.</div></div>
+  </div>
+  <h3>📊 Satış Geçmişi &amp; Ciro:</h3>
+  <p>Her satış tarih, saat, ürün listesi ve tutarıyla kaydedilir; toplam işlem sayısı ve <strong>Toplam Ciro</strong> canlı izlenir. Aylık ciro, <strong>Tablo &amp; Grafikler</strong>'deki "Satış Cirosu Trendi" grafiğine yansır. <em>"🗑️ Geçmişi Temizle"</em> yalnızca yöneticidedir.</p>
+</section>
+
+<!-- 10 -->
+<section id="sec-belgeler">
+  <h2><span>📁</span> 10. Belgeler &amp; Sertifika Düzenleyici</h2>
+  <p>Kulüp belgelerini (toplantı tutanağı, dilekçe/resmi yazı, dekont/fatura, konferans belgesi, veli izni, sertifika…) arşivler.</p>
+  <div class="step-container">
+    <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>➕ Belge Ekle:</strong> Belge adı (zorunlu), kategori, tarih ve açıklama girilir.</div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Dosya:</strong> İsteğe bağlı olarak PDF veya resim eklenir (en fazla 4 MB; resimler otomatik küçültülür).</div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Kaydet:</strong> Yükleme sırasında ilerleme yüzdesi görünür; belge tüm cihazlarda canlı eşitlenir.</div></div>
+  </div>
+  <p>Kartlardaki <em>👁️ Görüntüle</em> belgeyi pencerede açar, <em>⬇️ İndir</em> dosyayı kaydeder. Üstteki kutu belge adı, açıklama veya kişiye göre arar; kategori filtresi vardır. Herkes belgeleri görüntüleyebilir ve indirebilir; <em>✏️ Düzenle</em> ve <em>🗑️ Sil</em> yalnızca belgeyi ekleyen kişide veya yöneticidedir.</p>
+
+  <h3>🎓 Sertifika Düzenleyici:</h3>
+  <p>Belgeler sekmesinin üstündeki <em>"🎓 Sertifika Oluştur"</em> düğmesi tam ekran bir düzenleyici açar. Herkes kullanabilir.</p>
+  <div class="step-container">
+    <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Şablon ve tasarım:</strong> Sertifika türünü seç (Katılım, Başarı, Teşekkür, Derece/Ödül, Onur/Üstün Başarı veya yalnızca alanlar), hazır tasarım temasını, sayfa yönünü (yatay/dikey A4) ve rozet/mührü belirle. İstersen <em>"Şablon yükle"</em> ile kendi PNG/JPG/PDF şablonunu kullan (ad yazılacak alan boş olmalı); <em>"Kayıtlı şablonlarım"</em> tasarımı yalnızca bu cihazda saklar.</div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Bilgiler ve isim listesi:</strong> Etkinlik/eğitim adı, kulüp adı, derece/ünvan ve tarihi yaz; katılımcı adlarını her satıra bir kişi olacak şekilde gir. Birden fazla isim yazarsan her biri için ayrı sertifika üretilir; ◀ ▶ ile önizlemede gezersin.</div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Yerleştirme:</strong> Yazıları sürükle; bir öğeye dokunup metin, yazı tipi, boyut, renk, hizalama, harf aralığı ve X/Y konumunu değiştir. <em>"Öğe Ekle"</em> ile metin, resim/imza/logo veya panel logosu eklenir (imza için şeffaf PNG önerilir). Metinlerde <code>{AD}</code>, <code>{ETKINLIK}</code>, <code>{TARIH}</code>, <code>{KULUP}</code> ve <code>{DERECE}</code> alanları kullanılır.</div></div>
+    <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Çıktı:</strong> <em>⬇ PNG (görünen)</em>, <em>⬇ PDF (tüm isimler)</em>, <em>📦 PNG ZIP (tüm isimler)</em> veya <em>📁 Belgelere Kaydet</em> (Belge Ekle formu hazır dolu açılır; bilgileri kontrol edip Kaydet'e bas).</div></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="sec-analitik">
+  <h2><span>📊</span> 11. Tablo &amp; Grafikler</h2>
+  <p>Sekmenin üstündeki iki düğmeyle görünüm seçilir: <strong>📈 Grafikler</strong> ve <strong>📋 Tablo</strong>. Düzen telefona uyumludur.</p>
+  <h3>📈 Canlı Grafikler:</h3>
+  <ul>
+    <li><strong>👥 Aylık Delege Sayısı:</strong> Komite kayıtlarına göre son 6 ay.</li>
+    <li><strong>💰 Satış Cirosu Trendi (₺):</strong> Etkinlikler sekmesindeki satış kasasından gelen aylık ciro.</li>
+    <li><strong>📅 Kulüp Yoklama Oranı:</strong> Geldi / Gelmedi / İzinli halka grafiği; Son 7, 30, 90 gün veya Tümü.</li>
+    <li><strong>↺ Sıfırla / ↺ Tümünü Sıfırla (Yönetici):</strong> Her grafiğin başlığındaki düğme yalnızca o grafiği, sekmenin üstündeki tüm grafikleri sıfırlar; öncesinde onay çıkar.</li>
+  </ul>
+  <div class="callout callout-danger"><strong>⚠️ Sıfırlama kalıcıdır ve geri alınamaz:</strong>
+    İlgili kayıtlar Firestore'dan ve cihazlardan <strong>silinir</strong>:
+    <ul><li><strong>Delege grafiği:</strong> komite kayıtları (Komiteler de boşalır).</li><li><strong>Satış grafiği:</strong> satış ve ciro geçmişi.</li><li><strong>Yoklama grafiği:</strong> günlük yoklama kayıtları.</li></ul>
+    Yalnızca yeni dönem başında, gerekirse önce ilgili Excel/CSV raporlarını indirdikten sonra kullan.</div>
+  <h3>📋 Tablo Görüntüleyici ve Düzenleyici:</h3>
+  <p>Cihazındaki bir Excel dosyasını (<code>.xlsx</code>, <code>.xls</code>) seçince canlı tabloya dönüşür; renkler, yazı tipleri, kenarlıklar, birleştirilmiş hücreler ve sayfa sekmeleri korunur. Yöneticiler hücre veya aralık seçip araç çubuğundan yazı tipi/boyutu, kalın-italik-altı çizili, yazı ve dolgu rengi, hizalama, kenarlık, sayı biçimi, birleştirme, satır/sütun ekleme-silme yapabilir; çift tıklama veya <code>F2</code> ile hücre düzenler, <code>Ctrl+Z</code> ile geri alır, Excel'den kopyaladığı veriyi yapıştırabilir. <em>"💾 Düzenlemeyi İndir (.xlsx)"</em> dosyayı biçimleri korunmuş halde indirir. Normal üyeler tabloyu yalnızca görüntüler.</p>
+</section>
+
+<!-- 12 -->
+<section id="sec-ayarlar">
+  <h2><span>⚙️</span> 12. Sistem Ayarları, Güvenlik ve Üye Yönetimi</h2>
+  <p>Ayarlar sekmesi yalnızca yöneticilere görünür ve beş bölümden oluşur:</p>
+  <div class="feature-grid">
+    <div class="feature-card"><h4>🎨 Görünüm &amp; Canlı Duyuru</h4><p>Profilim kısayolu, kılavuz bağlantısı ve kayan duyuru metni.</p></div>
+    <div class="feature-card"><h4>🔒 Sistem Kısıtlaması &amp; Bulut Durumu</h4><p>Anında kilit, saat bazlı kısıtlama ve bulut bağlantı kartı.</p></div>
+    <div class="feature-card"><h4>🖥️ Cihaz Kayıt Defteri</h4><p>Giriş yapan cihazlar; arama, filtre, yenileme ve CSV dışa aktarma.</p></div>
+    <div class="feature-card"><h4>🦅 Yapay Zeka Ayarları</h4><p>Kişisel Zeka ve Eagle Ai kullanım ayarları.</p></div>
+    <div class="feature-card"><h4>👥 Kullanıcı ve Hesap Yönetimi</h4><p>Kayıtlı üyeler, yeni kullanıcı, görev/rol değiştirme, bilgi düzenleme.</p></div>
+  </div>
+  <h3>📢 Canlı Kayan Duyuru:</h3>
+  <p>Metni yazıp <em>"Metni Güncelle ve Tüm Cihazlarda Canlı Yayınla"</em>'ya basınca alt çubuktaki kayan yazı, sayfa yenilemeye gerek kalmadan tüm cihazlarda güncellenir.</p>
+  <h3>🔒 Sistem ve Üye İşlem Kısıtlaması:</h3>
+  <div class="callout callout-danger"><strong>Güvenlik ve Zaman Kontrolü:</strong>
+    <ul>
+      <li><strong>🚨 Anında Tüm Cihazları Kilitle:</strong> Normal üyelerin görev, not, alınacaklar, komite vb. kayıt işlemleri derhal durdurulur.</li>
+      <li><strong>⏰ Saat Bazlı Otomatik Kısıtlama:</strong> Belirlenen aralıkta (örn. kapanış <code>18:00</code> – açılış <code>08:00</code>) sistem otomatik kilitlenir.</li>
+      <li><strong>Yönetici muafiyeti:</strong> Kilitliyken ekranın üstünde kırmızı uyarı şeridi çıkar; yöneticiler çalışmaya devam eder, üyeler yalnızca görüntüleyebilir. Ayar tüm cihazlara anında yayılır.</li>
+    </ul></div>
+  <h3>☁️ Bulut Veri Senkronizasyonu Kartı:</h3>
+  <p>Bağlantı durumunu, veri akış modelini, bulut projesini, canlı gecikmeyi (ping) ve son kontrolü gösterir. <em>"🔄 Bulut Bağlantısını ve Senkronizasyonu Şimdi Test Et"</em> bağlantıyı yeniden ölçer.</p>
+  <h3>🖥️ Cihaz Kayıt Defteri:</h3>
+  <ul>
+    <li>Her cihaz için tür (iPhone, Android, PC…), işletim sistemi, tarayıcı, ekran, dil, IP, internet sağlayıcısı, ülke/şehir, ilk ve son giriş, giriş sayısı ve "Beni Hatırla" durumu tutulur.</li>
+    <li>Kullanıcı, IP, ülke veya tarayıcıya göre arama; cihaz türü ve ülke filtreleri; <em>🔄 Yenile</em> ve <em>⬇️ CSV (Excel) İndir</em>; tek tek kayıt silme.</li>
+    <li>IP ve ülke bilgisi üçüncü taraf bir servisten alınır; VPN/proxy kullanan cihazlar farklı görünebilir. Kayıtlar kişisel veridir, yalnızca yönetim amacıyla kullanılmalıdır.</li>
+  </ul>
+  <h3>👥 Üye ve Hesap Yönetimi:</h3>
+  <ul>
+    <li><strong>Yeni kullanıcı:</strong> Ad Soyad, Sınıf/Şube, e-posta, şifre, görev türü (Öğrenci/Öğretmen/Sistem) ve yetki rolü (Normal Üye/Yönetici).</li>
+    <li><strong>Kayıtlı Üyeler:</strong> Her üyenin fotoğrafı (tıklayınca büyür), görev türü ve yetkisi tek tıkla değiştirilir.</li>
+    <li><strong>✏️ Bilgileri Düzenle:</strong> Ad, sınıf ve yeni şifre güncellenir; ayrıca <em>"🔑 Geçici Şifre Oluştur"</em> ve <em>"🗑️ Hesabı Sil"</em> bulunur. Kurucu hesabı silinemez ve yetkisi düşürülemez.</li>
+    <li><strong>📥 Hesap Bilgilerini Excel Olarak İndir:</strong> Tüm hesapların e-posta ve şifreleri (kurucu şifresi hariç) dosyaya yazılır; dosya hassastır, kimseyle paylaşma.</li>
+  </ul>
+</section>
+
+<!-- 13 -->
+<section id="sec-bulut">
+  <h2><span>☁️</span> 13. Bulut Senkronizasyonu, PWA, Bildirimler ve Çevrimdışı Çalışma</h2>
+  <p>Sistem Google Cloud Firestore ile 7/24 çift yönlü canlı çalışır.</p>
+  <div class="callout callout-success"><strong>🟢 Canlı Bağlı:</strong> İnternet varken üst çubuktaki bulut göstergesi yeşil yanar; tıklayınca ping ölçülür. Bir kullanıcının değişikliği tüm bağlı ekranlara saniyeler içinde yansır. Veriler bulutta saklandığı için cihaz değiştirmek veri kaybettirmez.</div>
+  <div class="callout callout-warn"><strong>🔴 Çevrimdışı:</strong> Bağlantı koparsa gösterge kırmızıya döner, sistem yerel önbellekle çalışmaya devam eder ve bağlantı gelince bekleyen veriler otomatik eşitlenir.</div>
+  <h3>🔔 Mesaj Bildirimleri:</h3>
+  <ul>
+    <li><strong>İzin:</strong> Girişten sonraki ilk dokunuşta tarayıcı izin sorar (cihaz başına bir kez); sonradan Profilim &gt; <em>"🔔 Bildirimleri Aç"</em> ile de açılır.</li>
+    <li><strong>Kimler bildirim alır?</strong> Sana özel mesajlar, sınıfına giden toplu mesajlar ve kulüp duyuruları. Kendi gönderdiğin veya okuduğun mesajlar bildirim üretmez.</li>
+    <li><strong>Panel açıkken</strong> ekranda kısa bildirim kutusu, <strong>arka plandayken</strong> cihaz bildirimi gelir. Kayıt tamamlandıysa uygulama kapalıyken de arka plan bildirimi alınabilir. Üçten fazla yeni mesaj tek özet bildirim olur.</li>
+    <li><strong>iPhone:</strong> Bildirim için uygulamanın önce Safari'den <em>"Ana Ekrana Ekle"</em> ile kurulması gerekir. İzin reddedildiyse tarayıcı/telefon ayarlarından yeniden açılmalıdır.</li>
+  </ul>
+  <div class="callout callout-warn"><strong>Önemli:</strong> Yeni mesajlar her durumda gelen kutusunda ve Anasayfadaki "Mesaj &amp; Bildirim" sayacında görünür.</div>
+  <h3>📖 Uygulama İçi Kılavuz Katmanı:</h3>
+  <p><em>"📖 Kullanım Kılavuzu"</em> yeni sekme açmaz; oturumunu ve açık ekranı koruyarak katman olarak açılır. İşin bitince <strong>"← Uygulamaya Dön"</strong> (veya telefonun geri tuşu) ile kaldığın yerden devam edersin; tekrar giriş gerekmez.</p>
+</section>
+
+<!-- 14 -->
+<section id="sec-ai">
+  <h2><span>🦅</span> 14. Eagle Ai — Yapay Zeka Asistanı</h2>
+  <p><strong>Eagle Ai</strong>, panele entegre MUN, diplomasi ve kulüp yönetimi asistanıdır. İlk geliştirildiğinde <strong>"Marul Ai"</strong> adıyla <strong>Groq</strong> altyapısını kullanıyordu; ardından <strong>"EcoMind AI"</strong> adıyla yalnızca <strong>Google Gemini</strong> altyapısına geçildi; son olarak adı <strong>"Eagle Ai"</strong> oldu. Bugün tek sağlayıcıya bağlı kalmamak için hem <strong>Google Gemini</strong> hem <strong>Groq</strong> altyapısıyla çalışır. Eski adlarıyla (Marul, EcoMind) seslenmen de sorun değildir. Giriş yapmadan kullanılamaz.</p>
+  <div class="callout callout-success"><strong>Ne yapar?</strong> MUN prosedürü, münazara kuralları, position paper ve konuşma hazırlığı, gündem ve komite araştırması, kulüp işleri ve bu panelin kullanımı (ne nerede, nasıl yapılır) sorularını yanıtlar; yönetici ve üyeler için yetkisi dahilinde işlem yapar. Belge/konuşma taslağı için baştan yazmadan geri bildirim verir (akademik dürüstlük esastır). Panelde bulunmayan bilgiyi uydurmaz; "panelde bu bilgi yok" der.</div>
+
+  <h3>📍 Nereden Erişilir?</h3>
+  <div class="feature-grid">
+    <div class="feature-card"><h4>🔎 Üst Arama Çubuğu</h4><p>Yan menü görünümlerinde üst barda <em>"Eagle Ai'ya sor..."</em> çubuğu bulunur (<code>Ctrl+K</code> da açar).</p></div>
+    <div class="feature-card"><h4>📋 Anasayfa Kartı</h4><p>Anasayfadaki 🦅 Eagle Ai kartından yazılı veya sesli soru sorulur.</p></div>
+    <div class="feature-card"><h4>🫧 Yüzen Balon (📱 Mobil)</h4><p>Dar ekranlarda sağ alttaki 🦅 düğmesi sohbet penceresini açar.</p></div>
+  </div>
+
+  <h3>✍️ Nasıl Kullanılır?</h3>
+  <div class="step-container">
+    <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Yazılı soru:</strong> Soruyu yaz, <code>Enter</code> veya ➤ ile gönder. Sorular arasında 2 sn bekleme vardır. 😊 emoji seçici açılır; mesajların altındaki <em>Kopyala</em> düğmesi metni panoya alır.</div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Sesli soru (🎤):</strong> Mikrofona basıp izin ver ve konuş; konuşma bitince soru otomatik gönderilir. Sesli sorulara cevap sesli okunur (🔊/🔇 ile açılıp kapatılır). Chrome, Edge ve Safari desteklenir; Firefox'ta yazılı mod çalışır.</div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Dil:</strong> <code>TR</code>/<code>EN</code> düğmesiyle Türkçe ve İngilizce arasında geçilir; asistan yazdığın dilde cevap verir.</div></div>
+    <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Resim:</strong> 📎 ile (veya <code>Ctrl+V</code> ile yapıştırarak) resim eklenir; position paper/belge fotoğrafı değerlendirilebilir. 🎨 düğmesi resim üretme modunu açar (yönetim kapattıysa görünmez).</div></div>
+  </div>
+
+  <h3>🤖 Model Seçimi (Terra Ailesi):</h3>
+  <p>Sohbet penceresindeki model düğmesinden (yönetici izin verdiği ölçüde) seçilir:</p>
+  <ul>
+    <li><strong>🤖 Terra Otomatik:</strong> En uygun modeli otomatik seçer; yoğunlukta yedeklere geçer.</li>
+    <li><strong>⚡ Terra:</strong> Güçlü Google Gemini Flash modelleri (işlem ve resim analizi için).</li>
+    <li><strong>🪶 Terra Lite:</strong> Daha hızlı ve ekonomik Gemini Flash-Lite modelleri.</li>
+    <li><strong>⚡ Terra Hızlı:</strong> Groq altyapısı; çok hızlı yazılı sohbet, resim desteklemez.</li>
+    <li><strong>🎙️ Terra Live:</strong> Mikrofonla <em>konuşarak</em> sesli canlı sohbet (aşağıya bak).</li>
+  </ul>
+
+  <h3>🎙️ Terra Live (Sesli Canlı Sohbet):</h3>
+  <p>Model menüsünden <em>🎙️ Terra Live</em>'ı seç veya başlıktaki 🎙️ düğmesine bas; mikrofon iznini ver ve konuş. Eagle Ai sesli cevap verir, sözünü keserek araya girebilirsin. Konuşmalar yazıya dökülüp sohbet geçmişine eklenir. 🎤 mikrofonu geçici kapatır, <em>⏹ Bitir</em> görüşmeyi sonlandırır, sağ üstten ses seçilir. 2 dakika sessizlikte veya uygulama arka plana alınınca oturum kapanır; yankıyı önlemek için kulaklık önerilir. Güvenli (https) bağlantı gerekir. Her canlı oturum günlük soru limitinden 1 hak sayılır. Öğrenciler için yönetici açar (varsayılan kapalı).</p>
+
+  <h3>🌡️ Temel Yetenekler (Tüm Kullanıcılar)</h3>
+  <ul>
+    <li><strong>MUN &amp; diplomasi:</strong> prosedür (caucus, önergeler, yield, çalışma kâğıdı, karar tasarısı), position paper, açılış konuşması, lobi ve koalisyon, ülke politikası araştırması, BM komiteleri, münazara teknikleri.</li>
+    <li><strong>Panel rehberi:</strong> "Gündem Bankası'na nasıl kayıt eklerim?", "ödeme nerede takip edilir?" gibi her soruya adım adım cevap.</li>
+    <li><strong>Panel verilerini okuma:</strong> Komiteler, Gündem Bankası, konferans edisyonları ve kayıtları (bütçe, ödül), bilet ve mağaza ürünleri, ortak notlar, alınacaklar listesi ve görevler hakkında canlı veriyle cevap verir. Yönetici olarak ayrıca üye listesi, yoklama kayıtları ve devamsızlık analizi de asistana bağlam olarak verilir.</li>
+    <li><strong>Üyelerin yapabildiği işlemler:</strong> not ekleme, alınacaklara ürün ekleme, <em>kendine atanmış</em> görevi bugün için işaretleme, Gündem Bankası'na kayıt ekleme/düzenleme, mesaj gönderme (onaylı), kendine hatırlatıcı kurma.</li>
+  </ul>
+
+  <h3>👑 Yönetici Araçları (Yalnızca Yöneticiler)</h3>
+  <div class="table-responsive"><table>
+    <thead><tr><th>Araç</th><th>Ne Yapar?</th><th>Örnek İstek</th></tr></thead>
+    <tbody>
+      <tr><td><strong>📋 Yoklama</strong></td><td>Öğrenciler için toplu yoklama kaydeder veya yalnızca adı geçenleri günceller; onay penceresi çıkar. Gelecek tarihe yoklama alınmaz.</td><td><code>Bugün herkes geldi, Ahmet gelmedi</code></td></tr>
+      <tr><td><strong>➕ Görev</strong></td><td>Görev ekler (birden fazla sorumlu olabilir), düzenler, siler, tamamlar; kopya görevleri temizler.</td><td><code>Position paper görevini Ayşe ve Can'a ekle</code></td></tr>
+      <tr><td><strong>🤖 Otomatik dağıtım</strong></td><td>Görevleri o gün yoklamada "geldi" olan öğrencilere dengeli dağıtır.</td><td><code>Bu görevleri dağıt: ...</code></td></tr>
+      <tr><td><strong>📝 Not &amp; 🛒 Alınacaklar</strong></td><td>Not ve ürün ekler, düzenler, siler.</td><td><code>Alınacaklara 50 rozet ekle, 10 TL</code></td></tr>
+      <tr><td><strong>✉️ Mesaj</strong></td><td>Kişilere, sınıfa, yöneticilere veya tüm kulübe mesaj hazırlar; göndermeden önce alıcı, konu ve metni gösterip düzenlemene izin verir.</td><td><code>10-A'ya resmi bir dille toplantı duyurusu yaz</code></td></tr>
+      <tr><td><strong>⏰ Hatırlatıcı</strong></td><td>Tek sefer, her gün veya haftalık günlerde, belirlenen saatte Eagle Ai adına gelen kutuna mesaj düşürür (yönetici kendine, tüm yöneticilere, tüm kulübe veya tek üyeye kurabilir; üye yalnızca kendine). Listeler, iptal eder. Sunucu tarafı zamanlayıcı yoktur: mesaj, panel o saatte herhangi bir cihazda açıksa saatinde, kapalıysa paneli ilk açan kişinin cihazından (en geç 36 saat içinde) gönderilir.</td><td><code>Her Perşembe 09:00'da yöneticilere yoklamayı hatırlat</code></td></tr>
+      <tr><td><strong>📊 Raporlar</strong></td><td>Yoklama/devamsızlık raporu ve görev özeti.</td><td><code>Geçen haftanın devamsızlık raporu</code></td></tr>
+      <tr><td><strong>📚 Gündem</strong></td><td>Gündem kaydını ekler, düzenler ve (yalnızca yönetici) siler.</td><td><code>Hazırlık seviyesini %80 yap</code></td></tr>
+    </tbody></table></div>
+  <div class="callout callout-warn"><strong>⚠️ Güvenlik:</strong> Araçlar yalnızca sen <em>açıkça</em> istediğinde çalışır. Ekleme, silme, yoklama ve mesaj gibi işlemlerde <strong>"🦅 Eagle Ai onay istiyor"</strong> penceresi çıkar; <code>Enter</code> / ✅ Onayla ile onaylanır, <code>Esc</code> / İptal ile vazgeçilir. Normal üyeler görev atayamaz, yoklama alamaz; sistem kilitliyse üye işlemleri yapılmaz.</div>
+
+  <h3>💾 Sohbet Geçmişi ve Gizlilik</h3>
+  <ul>
+    <li>Sohbet geçmişin yalnızca sana özeldir; şifreli olarak buluta kaydedilir (30 gün, son 40 mesaj); yönetici ekranında listelenmez. Her girişte yeni sohbet başlar; eskileri 📜 düğmesinden açarsın, ➕ yeni sohbet başlatır, 🗑️ ile silersin. Şifreni değiştirirsen eski geçmiş okunamaz ve sıfırlanır.</li>
+    <li>Yönetici olarak üye listesi, yoklama ve görevler asistana bağlam olarak verilir; normal üyeler bu bilgilere erişemez.</li>
+  </ul>
+
+  <h3>⚙️ Yönetici Ayarları (Ayarlar › 🦅 Yapay Zeka Ayarları)</h3>
+  <ul>
+    <li><strong>🦅 Kişisel Zeka:</strong> Kulüp hakkında asistanın bilmesini istediğin bilgileri (toplantı günleri, kurallar, sık sorulan sorular) yazıp <em>"Kaydet ve Herkese Öğret"</em>'e bas; tüm kullanıcıların Eagle Ai'ı anında bu bilgilerle eğitilir (en fazla 6000 karakter). Şifre veya gizli bilgi yazma.</li>
+    <li><strong>⚙️ Eagle Ai Kullanım Ayarları:</strong> Öğrencilerin kullanımını aç/kapat, resim üretmeyi aç/kapat, cevap uzunluğu (kısa/normal/detaylı), ton (samimi/resmî), emoji miktarı, öğrenciler için izin verilen modeller (Terra Otomatik, Terra, Terra Lite, Terra Hızlı, Terra Live) ve öğrenci başına günlük soru limiti (0 = sınırsız). Kaydedilince tüm cihazlarda anında geçerli olur.</li>
+  </ul>
+  <div class="callout callout-warn"><strong>📌 Önemli:</strong> Eagle Ai yanılabilir. Önemli kararlar, rakamlar ve kaynaklar için öğretmenine danış; yanıt kutusunun altındaki uyarı notu bu yüzden sürekli görünür.</div>
+</section>
+
+<!-- 15 -->
+<section id="sec-sss">
+  <h2><span>❓</span> 15. Sıkça Sorulan Sorular (SSS)</h2>
+
+  <h3>S: Şifremi unutursam veya değiştirmek istersem ne yapmalıyım?</h3>
+  <p><strong>C:</strong> Değiştirmek için kullanıcı kartına tıkla, Profilim'de <em>"Bilgilerimi Düzenle"</em> bölümünden mevcut şifreni ve yeni şifreni gir. Tamamen unuttuysan kulüp öğretmenine başvur; yönetici Ayarlar'daki üye listesinden sana geçici şifre oluşturur.</p>
+
+  <h3>S: Telefonum bozulursa verilerim kaybolur mu?</h3>
+  <p><strong>C:</strong> Hayır. Tüm veriler (görevler, mesajlar, komiteler, belgeler, ödemeler) Google Cloud Firestore'dadır; başka bir cihazdan e-posta ve şifrenle girdiğinde her şey karşına gelir.</p>
+
+  <h3>S: "İşlem Engellendi / Sistem Kilitli" uyarısı alıyorum, neden?</h3>
+  <p><strong>C:</strong> Yönetici sistemi kilitlemiş veya kısıtlama saatleri aktif. Bu sürede normal üyeler yalnızca görüntüleyebilir; açılış saatini bekle veya yöneticine danış.</p>
+
+  <h3>S: Yeni mesaj bildirimi alamıyorum, nasıl açarım?</h3>
+  <p><strong>C:</strong> Profilim'deki <em>"🔔 Bildirimleri Aç"</em> düğmesine basıp izin ver. iPhone'da önce Safari'den uygulamayı "Ana Ekrana Ekle" ile kur. İzni daha önce reddettiysen tarayıcı veya telefon ayarlarından bu siteye izin vermelisin.</p>
+
+  <h3>S: Hesabım yok, nasıl üye olurum?</h3>
+  <p><strong>C:</strong> Giriş ekranındaki <em>"Kulübe katıl, kayıt ol"</em> bağlantısını kullan. Hesabın Normal Üye olarak açılır; yönetici yetkisi için öğretmenine başvur.</p>
+
+  <h3>S: Arayüzü nasıl değiştiririm? Telefonda yan menü görünmüyor.</h3>
+  <p><strong>C:</strong> Kullanıcı kartı → Profilim → Arayüz Görünümü bölümünden Aviva veya Nova'yı seç; renk temasını da aynı pencereden değiştirebilirsin. Yan menülü görünümlerde telefonda menü gizlidir; üst bardaki <code>☰</code> düğmesiyle açılır.</p>
+
+  <h3>S: Anasayfadaki grafikler nereye gitti? Grafiği sıfırladım, geri gelir mi?</h3>
+  <p><strong>C:</strong> Grafikler "Tablo &amp; Grafikler" sekmesindedir. Sıfırlama ilgili kayıtları buluttan kalıcı siler ve geri getirilemez; sıfırlamadan önce gerekli raporları indirmeni öneririz.</p>
+
+  <h3>S: Etkinlikte ödeme ve dekontları kim görebilir?</h3>
+  <p><strong>C:</strong> Yalnızca yöneticiler. Normal üyeler etkinliğin adını, tarihini, yerini ve ücretini görür. Dekont görsel ya da en fazla 600 KB'lık PDF olabilir.</p>
+
+  <h3>S: Belgeye yüklediğim dosya açılmıyor veya çok büyük diyor.</h3>
+  <p><strong>C:</strong> Belgeler için PDF en fazla 4 MB olabilir; resimler otomatik küçültülür. PDF'yi küçültüp tekrar dene. Etkinlik dekontunda PDF sınırı 600 KB'dır.</p>
+
+  <h3>S: Satış kasasında satışı tamamlayınca stok neden düşüyor? Yenileyince eski değere döndü.</h3>
+  <p><strong>C:</strong> "Satışı Tamamla" satılan adetleri stoktan anında ve kalıcı olarak düşer; böylece etkinlik bitince sayım yapmadan kalan stoku görürsün. Stok buluta yazılamazsa "Stok buluta kaydedilemedi" uyarısı çıkar; bağlantını kontrol edip stoğu yeniden kaydet. Stok değiştirmek yalnızca yöneticidedir.</p>
+
+  <h3>S: Sertifikayı nasıl hazırlarım, birçok kişiye aynı anda verebilir miyim?</h3>
+  <p><strong>C:</strong> Belgeler sekmesinde "🎓 Sertifika Oluştur"u aç, türü ve temayı seç, katılımcı adlarını her satıra bir kişi olacak şekilde yaz ve PDF (tüm isimler) veya PNG ZIP olarak indir. Tek bir sertifikayı "Belgelere Kaydet" ile arşive de ekleyebilirsin.</p>
+
+  <h3>S: Excel tablosunu açtım ama düzenleyemiyorum.</h3>
+  <p><strong>C:</strong> Tabloyu biçimlendirme ve düzenleme yetkisi yalnızca yöneticidedir; normal üyeler görüntüleme modunda kalır.</p>
+
+  <h3>S: Kılavuzu PDF olarak nasıl kaydederim?</h3>
+  <p><strong>C:</strong> Sağ üstteki <strong>"📄 PDF Olarak Kaydet / Yazdır"</strong> düğmesine bas ve yazdırma penceresinde hedef olarak <em>"PDF Olarak Kaydet"</em> seç.</p>
+
+  <h3>S: Eagle Ai'ya nasıl ulaşırım? Sesli soru almıyor.</h3>
+  <p><strong>C:</strong> Üst arama çubuğundan, Anasayfa kartından veya telefondaki yüzen 🦅 balonundan ulaşırsın (<code>Ctrl+K</code> de çalışır). Sesli dikte için Chrome, Edge veya Safari kullan ve adres çubuğundaki kilit simgesinden mikrofona izin ver.</p>
+
+  <h3>S: Eagle Ai "kapalı" diyor veya günlük hakkım doldu.</h3>
+  <p><strong>C:</strong> Yönetim öğrenciler için Eagle Ai'ı kapatmış veya günlük soru limiti koymuş olabilir. Hakkın ertesi gün yenilenir; ayarı yöneticine sorabilirsin.</p>
+</section>
+
+<div style="text-align:center;margin-top:50px;padding-top:20px;border-top:1px solid var(--border);color:var(--text-muted);font-size:13px">
+  © BJK-Kabataş Vakfı Özel Okulları • MUN Kulübü Bilgi ve Yönetim Sistemi • Tüm Hakları Saklıdır.<br>Kılavuz son güncelleme: 4 Aralık 2026 — Kılavuz, yazılımın güncel sürümüne göre (Eagle Ai adı, barkod/satış kasası, Sertifika Düzenleyici, komite paneli, renk temaları) MUN Kulübü için uyarlandı.
+</div>
+</main>
+</div>
+
+<script>
+// Panel içinde (iframe) açıldıysa katmanı kapat; doğrudan açıldıysa geri git / sekmeyi kapat.
+function guideBack(){
+  if(window.parent&&window.parent!==window){window.parent.postMessage('bkv-guide-close','*');return;}
+  if(history.length>1){history.back();}else{window.close();}
+}
+</script>
+<style>@media print{.btn-back{display:none!important}}</style>
+</body>
+</html>
